@@ -1,0 +1,165 @@
+/* =========================================================
+   ABOUT / CAPABILITIES, CONTACT CARD & FOOTER
+   ========================================================= */
+.about-section {
+  padding: 56px 0 42px;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pillar-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(16, 12, 24, 0.58);
+  backdrop-filter: blur(20px) saturate(165%);
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 16px 38px rgba(0, 0, 0, 0.58);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--glass-border-purple);
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  font-size: 20px;
+  background: rgba(172, 88, 233, 0.16);
+  border: 1px solid rgba(212, 165, 255, 0.42);
+  box-shadow: 0 0 20px rgba(172, 88, 233, 0.22);
+}
+
+.pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-white);
+  margin-bottom: 8px;
+}
+
+.pillar-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+/* Contact Section */
+.contact-section {
+  padding: 40px 0 54px;
+}
+
+.contact-card {
+  position: relative;
+  overflow: hidden;
+  padding: 40px 34px;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(172, 88, 233, 0.26), transparent 46%),
+    radial-gradient(circle at 12% 85%, rgba(212, 165, 255, 0.14), transparent 48%),
+    rgba(16, 12, 24, 0.68);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border-purple);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 48px rgba(172, 88, 233, 0.2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.contact-copy {
+  max-width: 580px;
+}
+
+.contact-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin-bottom: 10px;
+}
+
+.contact-copy p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.contact-actions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 310px;
+  flex: 0 1 380px;
+}
+
+.contact-email-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.contact-email-btn {
+  flex: 1;
+  justify-content: flex-start;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.copy-email-btn {
+  flex-shrink: 0;
+  padding: 10px 16px;
+}
+
+.contact-drive-btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Footer */
+.site-footer {
+  padding: 24px 24px 44px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 960px) {
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .contact-card {
+    padding: 28px 20px;
+  }
+  .contact-actions-stack {
+    min-width: 0;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .contact-email-row {
+    flex-direction: column;
+  }
+}

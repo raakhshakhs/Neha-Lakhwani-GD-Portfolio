@@ -1,0 +1,2709 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-14T13:06:34.512Z",
+  "siteConfig": {
+    "name": "Neha Lakhwani",
+    "heroTitle": "PORTFOLIO",
+    "role": "Graphic Designer & UX Specialist",
+    "role1": "Graphic Designer",
+    "role2": "UX Specialist",
+    "roles": [
+      "Graphic Designer",
+      "UX Specialist"
+    ],
+    "nameKicker": "Visual Identity & Product Experience",
+    "nameSubline": "Graphic Designer • UX Specialist",
+    "stats": [
+      {
+        "id": "exp",
+        "value": "2.5+",
+        "label": "Years Experience"
+      },
+      {
+        "id": "projects",
+        "value": "80+",
+        "label": "Projects Completed"
+      },
+      {
+        "id": "clients",
+        "value": "100+",
+        "label": "Satisfied Clients"
+      }
+    ],
+    "statExpVal": "2.5+",
+    "statExpLabel": "Years Experience",
+    "statProjVal": "80+",
+    "statProjLabel": "Projects Completed",
+    "statClientsVal": "100+",
+    "statClientsLabel": "Satisfied Clients",
+    "aboutHeading": "Designing Visual Stories That Convert",
+    "aboutSub": "Combining 2.5+ years of visual storytelling, A+ ecommerce brand architecture, and human-centered UX craft across 80+ projects and 100+ satisfied clients.",
+    "galleryHeading": "Selected Portfolio Works",
+    "gallerySub": "Filter by discipline or tap any creative piece to inspect in high-resolution lightbox view.",
+    "categories": [
+      "A+ Brand Stories & Lifestyle",
+      "Packaging & Food Creatives",
+      "Jewelry & Luxury Visuals",
+      "Fashion & Accessories",
+      "Beauty & Skincare"
+    ],
+    "contactHeading": "Let’s Design Something Memorable Together",
+    "contactDesc": "Available for graphic design, A+ brand store visuals, and UX consulting. Reach out directly via email or explore the complete raw archive on Google Drive.",
+    "email": "lakhwanin0016@gmail.com",
+    "driveUrl": "https://drive.google.com/drive/folders/1ZjzlmJvPHI_vThdVjJMUcacnDQbAZOPe",
+    "footerText": "© 2026 Neha Lakhwani — Graphic Designer & UX Specialist",
+    "ghOwner": "divyanshmishint-wq",
+    "ghRepo": "Neha-Lakhwani-Portfolio",
+    "ghBranch": "main",
+    "colBg": "#000000",
+    "colAccent": "#AC58E9",
+    "colAccentSoft": "#D4A5FF",
+    "colText": "#FFFFFF",
+    "displayFont": "'Syne', 'Plus Jakarta Sans', system-ui, sans-serif",
+    "bodyFont": "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+    "fxScroll": true
+  },
+  "items": [
+    {
+      "id": "a-plus-01",
+      "title": "Electric Lunch Box — Hero Feature Banner",
+      "project": "Electric Lunch Box",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/1.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Kitchen Appliance",
+        "Feature Callouts"
+      ],
+      "description": "Amazon A+ Content module series showcasing portable heated lunch box benefits, dual car/wall power, and stainless compartment design."
+    },
+    {
+      "id": "a-plus-06",
+      "title": "Tazode Bamboo Charcoal — 2-Year Reusable Hero",
+      "project": "Tazode Bamboo Charcoal",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/6.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Eco Living",
+        "Infographic"
+      ],
+      "description": "Eco-wellness Amazon A+ brand story highlighting activated bamboo charcoal porosity, sun reactivation, and home air care."
+    },
+    {
+      "id": "a-plus-12",
+      "title": "Oversized Lavender Graphic Tee — Comfort Editorial",
+      "project": "Lavender Streetwear Tee",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/12.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Apparel",
+        "Lookbook"
+      ],
+      "description": "Soft lavender fashion A+ banner series combining model lookbook photography with breathable cotton & fit iconography."
+    },
+    {
+      "id": "a-plus-15",
+      "title": "Hand-Painted Ceramic Basin — Easy Table Installation",
+      "project": "Artisanal Ceramic Vessel Sink",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/15.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Home & Bath",
+        "Product Detail"
+      ],
+      "description": "Architectural bathware A+ storytelling highlighting hand-painted floral porcelain detailing, installation ease, and durability."
+    },
+    {
+      "id": "a-plus-21",
+      "title": "Interlocking Gold Necklace — Silk Feature Callout",
+      "project": "Minimalist Gold Chain Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/21.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Jewelry",
+        "Luxury"
+      ],
+      "description": "Luminous silk-draped jewelry A+ module series highlighting stainless-steel core, gold finish, and minimalist proportions."
+    },
+    {
+      "id": "a-plus-26",
+      "title": "Nature Sage Dewy Scrub — Visible Benefits Hero",
+      "project": "Nature Sage Dewy Face Scrub",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/26.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Ayurvedic"
+      ],
+      "description": "Warm burgundy-and-gold Ayurvedic skincare A+ module set for Nature Sage Dewy Face Scrub with clean benefit iconography."
+    },
+    {
+      "id": "a-plus-31",
+      "title": "Nature Sage Radiance Serum — Saffron & Turmeric Hero",
+      "project": "Nature Sage Radiance Face Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/31.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Serum"
+      ],
+      "description": "Botanical saffron and wild turmeric A+ banner series crafted for Nature Sage Radiance Face Serum."
+    },
+    {
+      "id": "a-plus-36",
+      "title": "Goodly Protein Peanut Butter — Fruit Blast Hero",
+      "project": "Goodly Protein Peanut Butter",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/36.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Nutrition",
+        "Food & Beverage"
+      ],
+      "description": "Vibrant pink-and-cream nutritional A+ showcase for Goodly Protein Fruit Blast Peanut Butter."
+    },
+    {
+      "id": "a-plus-41",
+      "title": "Goodly Wholegrain Rice Cakes — Crispy Goodness Hero",
+      "project": "Goodly Protein Rice Cakes",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/41.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Healthy Snacks",
+        "Food & Beverage"
+      ],
+      "description": "Crisp teal-and-gold Amazon A+ banners for Goodly Protein Salted Wholegrain Brown Rice Cakes."
+    },
+    {
+      "id": "a-plus-46",
+      "title": "Tasty Gold Edible Oil — Antioxidant & Vitamin Banner",
+      "project": "Tasty Gold Multi-Source Oil",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/46.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Culinary",
+        "FMCG"
+      ],
+      "description": "High-impact FMCG culinary A+ banners featuring 3D oil splash visuals and Vitamin A, D, E fortification badges."
+    },
+    {
+      "id": "a-plus-52",
+      "title": "Laxmi Vastu Pyramid — Sacred Elements Wide Banner",
+      "project": "Laxmi Vastu Pyramid",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/52.jpg",
+      "width": 1464,
+      "height": 600,
+      "aspectRatio": "2.44 / 1",
+      "wide": true,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Brand Story",
+        "Spiritual Decor"
+      ],
+      "description": "Wide 1464x600 Amazon Brand Story & A+ banners showcasing Shri Yantra, Gomati Chakra, Cowrie, Rudraksha, and Copper Coil craftsmanship."
+    },
+    {
+      "id": "a-plus-57",
+      "title": "Koshur Kashmiri Saffron Kahwa — Dal Lake Heritage Hero",
+      "project": "Koshur Kashmiri Saffron Kahwa",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/57.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Gourmet Tea",
+        "Kashmiri"
+      ],
+      "description": "Editorial Kashmiri heritage A+ banners blending Dal Lake scenery, warm brass samovar styling, and saffron spice macro visuals."
+    },
+    {
+      "id": "a-plus-62",
+      "title": "Teal Denim Co-ord Set — Easy Everyday Style Hero",
+      "project": "Teal Denim Co-ord Set",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/62.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Womenswear",
+        "Lookbook"
+      ],
+      "description": "Sunlit editorial womenswear A+ modules highlighting tailored contrast-stitch denim styling and casual sophistication."
+    },
+    {
+      "id": "a-plus-68",
+      "title": "Ovelia Radiance Glow Serum — Amla & Pomegranate Hero",
+      "project": "Ovelia Radiance Glow Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/68.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Botanical"
+      ],
+      "description": "Golden botanical skincare A+ banners for Ovelia Radiance Glow Serum with clean ingredient badges and dropper product staging."
+    },
+    {
+      "id": "a-plus-72",
+      "title": "Patchwork Structured Tote — Daily Elegance Banner",
+      "project": "Patchwork Structured Handbag",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/72.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Handbags",
+        "Accessories"
+      ],
+      "description": "Warm neutral fashion accessories A+ modules showcasing structured silhouette, metallic hardware, and patchwork textures."
+    },
+    {
+      "id": "a-plus-75",
+      "title": "Pink Elephant Plush — Big On Cuddles 40cm Banner",
+      "project": "Pink Elephant Plush Toy",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/75.png",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Kids & Plush",
+        "Product Scale"
+      ],
+      "description": "Playful pastel nursery A+ series featuring clear 40cm scale indicators, soft corduroy textures, and warm kids-room staging."
+    },
+    {
+      "id": "a-plus-79",
+      "title": "Bunny Plush Baby Booties — Pastel Nursery Hero",
+      "project": "Bunny Baby Booties",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/79.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Amazon A+",
+        "Kids Footwear",
+        "Lifestyle"
+      ],
+      "description": "Whimsical pastel infant footwear A+ graphics highlighting plush fleece warmth, bunny applique detail, and anti-skid soles."
+    },
+    {
+      "id": "graphical-01",
+      "title": "Gold Coin Medallion Necklace — Velvet Bust Editorial",
+      "project": "Gold Coin Medallion Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/1.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Product Visual",
+        "Jewelry",
+        "Studio"
+      ],
+      "description": "Warm architectural linen-and-gold studio product photography compositions for coin charm jewelry."
+    },
+    {
+      "id": "graphical-06",
+      "title": "Geetanjali A2 Cow Ghee — Fresh Pasture Visual",
+      "project": "Geetanjali A2 Desi Cow Ghee",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/6.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "FMCG",
+        "Packaging Visual",
+        "Food & Beverage"
+      ],
+      "description": "Authentic farm-to-jar packaging & outdoor composite visuals for Geetanjali Foods A2 Desi Cow Ghee."
+    },
+    {
+      "id": "graphical-10",
+      "title": "Popzy Bitez — Spicy Peri Peri Makhana Blast",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/10.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-24",
+      "title": "Traditional Brass & Iron Dhuni Burner — Puja Ritual",
+      "project": "Traditional Dhuni Incense Burner",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/24.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Product Infographic",
+        "Home & Spiritual",
+        "Lifestyle"
+      ],
+      "description": "Atmospheric temple-lit product infographic visuals showcasing dhoop/loban dhuni burner craft and ergonomic wooden handle."
+    },
+    {
+      "id": "graphical-26",
+      "title": "Quilted Cosmetic Pouch Trio — Marble Vanity Scene",
+      "project": "Quilted Botanical Leopard Pouches",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/26.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Product Visual",
+        "Accessories",
+        "Lifestyle"
+      ],
+      "description": "Editorial vanity-table product compositions for vibrant printed quilted cotton cosmetic and travel pouches."
+    },
+    {
+      "id": "graphical-31",
+      "title": "Organza Tulip Bow & Scrunchie — Feature Infographic",
+      "project": "Organza Ribbon Hair Accessories",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/31.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Infographic",
+        "Hair Accessories",
+        "Boutique"
+      ],
+      "description": "Romantic pastel boutique product infographics featuring custom icon badges and hand-lettered accent typography."
+    },
+    {
+      "id": "graphical-33",
+      "title": "Sculptural Gold Stud Earrings — Travertine Tray",
+      "project": "Minimalist Gold Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/33.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Jewelry",
+        "Editorial",
+        "Product Visual"
+      ],
+      "description": "High-gloss sculptural gold earring visuals styled on travertine marble and soft champagne satin."
+    },
+    {
+      "id": "graphical-37",
+      "title": "Coffee. Confidence. Denim. — Parisian Café Lookbook",
+      "project": "Denim & Street Editorial",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/37.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Fashion Editorial",
+        "Social Creative",
+        "Apparel"
+      ],
+      "description": "Moody European café editorial fashion graphics pairing clean serif typography with contemporary denim styling."
+    },
+    {
+      "id": "graphical-40",
+      "title": "Koshur Kashmiri Mongra Saffron — Aromatic Red Gold",
+      "project": "Koshur Kashmiri Mongra Saffron",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/40.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Gourmet",
+        "Packaging Visual",
+        "Kashmiri"
+      ],
+      "description": "Lush saffron-field product visual compositions highlighting Koshur Kashmiri Mongra Saffron A-grade purity."
+    },
+    {
+      "id": "graphical-42",
+      "title": "Effortless Everyday Style — Chocolate Bow Tee",
+      "project": "Effortless Everyday Bow Tee",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/42.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Apparel",
+        "Lookbook",
+        "Social Creative"
+      ],
+      "description": "Warm sunlit fashion lookbook visual pairing chocolate oversized graphic tee with editorial serif headlines."
+    },
+    {
+      "id": "graphical-43",
+      "title": "Ovelia Radiance Serum — 4 Botanical Actives Chart",
+      "project": "Ovelia Botanical Serum Infographics",
+      "category": "Beauty & Skincare",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/43.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Skincare",
+        "Ingredient Infographic",
+        "Beauty"
+      ],
+      "description": "Botanical ingredient callout infographics highlighting Amla, Pomegranate, Lotus, and Licorice Root extracts."
+    },
+    {
+      "id": "graphical-45",
+      "title": "Anti-Tarnish Emerald Clover Set — Model & Bracelet Inset",
+      "project": "Anti-Tarnish Emerald Clover Jewelry",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/45.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Jewelry",
+        "Anti-Tarnish",
+        "Model Editorial"
+      ],
+      "description": "Warm editorial jewelry portraits with circular wrist-inset zoom details for anti-tarnish emerald clover sets."
+    },
+    {
+      "id": "graphical-48",
+      "title": "Pearl-Border Heart Pendant — 4-Circle Macro Detail",
+      "project": "Pearl & Gold Heart Layered Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/48.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Jewelry",
+        "Infographic",
+        "Macro"
+      ],
+      "description": "Macro craftsmanship 4-up detail grid and layered chain styling visuals for pink heart crystal jewelry."
+    },
+    {
+      "id": "graphical-50",
+      "title": "Layered Pink Heart Necklace — 5-Icon Feature Callout",
+      "project": "Sparkling Heart Pendant Infographics",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/50.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Jewelry",
+        "Infographic",
+        "Floral"
+      ],
+      "description": "Blush pink floral jewelry infographics highlighting layered chain length, pearl border, and lightweight wear."
+    },
+    {
+      "id": "graphical-52",
+      "title": "Pastel Bead & Gold Necklace — Festive Model Portrait",
+      "project": "Pastel Gemstone Heritage Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/52.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Jewelry",
+        "Ethnic Fusion",
+        "Editorial"
+      ],
+      "description": "Festive ethnic-fusion jewelry visuals pairing pastel pink & mint stone gold necklaces with editorial portraits."
+    },
+    {
+      "id": "graphical-55",
+      "title": "Crystal Chandelier Earrings — Bust & Velvet Box Display",
+      "project": "Crystal Chandelier Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/55.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": true,
+      "tags": [
+        "Jewelry",
+        "Bridal & Festive",
+        "Studio"
+      ],
+      "description": "Sculptural bust and velvet gift-box studio compositions for bridal and festive crystal chandelier earrings."
+    },
+    {
+      "id": "a-plus-02",
+      "title": "Electric Lunch Box — Dual Power & Heating Specs",
+      "project": "Electric Lunch Box",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/2.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kitchen Appliance",
+        "Feature Callouts"
+      ],
+      "description": "Amazon A+ Content module series showcasing portable heated lunch box benefits, dual car/wall power, and stainless compartment design."
+    },
+    {
+      "id": "a-plus-03",
+      "title": "Electric Lunch Box — 3-Compartment Stainless Interior",
+      "project": "Electric Lunch Box",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/3.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kitchen Appliance",
+        "Feature Callouts"
+      ],
+      "description": "Amazon A+ Content module series showcasing portable heated lunch box benefits, dual car/wall power, and stainless compartment design."
+    },
+    {
+      "id": "a-plus-04",
+      "title": "Electric Lunch Box — Portable Commute & Office Lifestyle",
+      "project": "Electric Lunch Box",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/4.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kitchen Appliance",
+        "Feature Callouts"
+      ],
+      "description": "Amazon A+ Content module series showcasing portable heated lunch box benefits, dual car/wall power, and stainless compartment design."
+    },
+    {
+      "id": "a-plus-05",
+      "title": "Electric Lunch Box — Care, Leakproof Seal & Kit",
+      "project": "Electric Lunch Box",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/5.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kitchen Appliance",
+        "Feature Callouts"
+      ],
+      "description": "Amazon A+ Content module series showcasing portable heated lunch box benefits, dual car/wall power, and stainless compartment design."
+    },
+    {
+      "id": "a-plus-07",
+      "title": "Tazode — 1200 m2/g Odor Absorption Infographics",
+      "project": "Tazode Bamboo Charcoal",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/7.jpg",
+      "width": 1600,
+      "height": 990,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Eco Living",
+        "Infographic"
+      ],
+      "description": "Eco-wellness Amazon A+ brand story highlighting activated bamboo charcoal porosity, sun reactivation, and home air care."
+    },
+    {
+      "id": "a-plus-08",
+      "title": "Tazode — Natural Air Purification Across Spaces",
+      "project": "Tazode Bamboo Charcoal",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/8.jpg",
+      "width": 1600,
+      "height": 990,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Eco Living",
+        "Infographic"
+      ],
+      "description": "Eco-wellness Amazon A+ brand story highlighting activated bamboo charcoal porosity, sun reactivation, and home air care."
+    },
+    {
+      "id": "a-plus-09",
+      "title": "Tazode — Sun-Reactivation Care & Longevity",
+      "project": "Tazode Bamboo Charcoal",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/9.jpg",
+      "width": 1600,
+      "height": 990,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Eco Living",
+        "Infographic"
+      ],
+      "description": "Eco-wellness Amazon A+ brand story highlighting activated bamboo charcoal porosity, sun reactivation, and home air care."
+    },
+    {
+      "id": "a-plus-10",
+      "title": "Tazode — Fragrance-Free & Pet-Safe Home Story",
+      "project": "Tazode Bamboo Charcoal",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/10.jpg",
+      "width": 1600,
+      "height": 990,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Eco Living",
+        "Infographic"
+      ],
+      "description": "Eco-wellness Amazon A+ brand story highlighting activated bamboo charcoal porosity, sun reactivation, and home air care."
+    },
+    {
+      "id": "a-plus-11",
+      "title": "Tazode — Multi-Room Value Pack Comparison",
+      "project": "Tazode Bamboo Charcoal",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/11.jpg",
+      "width": 1600,
+      "height": 990,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Eco Living",
+        "Infographic"
+      ],
+      "description": "Eco-wellness Amazon A+ brand story highlighting activated bamboo charcoal porosity, sun reactivation, and home air care."
+    },
+    {
+      "id": "a-plus-13",
+      "title": "Streetwear Oversized Tee — Fabric & Fit Callouts",
+      "project": "Lavender Streetwear Tee",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/13.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Apparel",
+        "Lookbook"
+      ],
+      "description": "Soft lavender fashion A+ banner series combining model lookbook photography with breathable cotton & fit iconography."
+    },
+    {
+      "id": "a-plus-14",
+      "title": "Minimalist Graphic Tee — Everyday Styling Banner",
+      "project": "Lavender Streetwear Tee",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/14.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Apparel",
+        "Lookbook"
+      ],
+      "description": "Soft lavender fashion A+ banner series combining model lookbook photography with breathable cotton & fit iconography."
+    },
+    {
+      "id": "a-plus-16",
+      "title": "Artisanal Vessel Sink — Glaze Craftsmanship Detail",
+      "project": "Artisanal Ceramic Vessel Sink",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/16.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Home & Bath",
+        "Product Detail"
+      ],
+      "description": "Architectural bathware A+ storytelling highlighting hand-painted floral porcelain detailing, installation ease, and durability."
+    },
+    {
+      "id": "a-plus-17",
+      "title": "Ceramic Bathroom Basin — Dimensions & Drain Specs",
+      "project": "Artisanal Ceramic Vessel Sink",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/17.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Home & Bath",
+        "Product Detail"
+      ],
+      "description": "Architectural bathware A+ storytelling highlighting hand-painted floral porcelain detailing, installation ease, and durability."
+    },
+    {
+      "id": "a-plus-18",
+      "title": "Bohemian Pattern Vessel Sink — Luxury Vanity Scene",
+      "project": "Artisanal Ceramic Vessel Sink",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/18.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Home & Bath",
+        "Product Detail"
+      ],
+      "description": "Architectural bathware A+ storytelling highlighting hand-painted floral porcelain detailing, installation ease, and durability."
+    },
+    {
+      "id": "a-plus-19",
+      "title": "Artisanal Ceramic Sink — Stain & Scratch Resistance",
+      "project": "Artisanal Ceramic Vessel Sink",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/19.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Home & Bath",
+        "Product Detail"
+      ],
+      "description": "Architectural bathware A+ storytelling highlighting hand-painted floral porcelain detailing, installation ease, and durability."
+    },
+    {
+      "id": "a-plus-20",
+      "title": "Ceramic Basin — Modern Interior Styling Showcase",
+      "project": "Artisanal Ceramic Vessel Sink",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/20.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Home & Bath",
+        "Product Detail"
+      ],
+      "description": "Architectural bathware A+ storytelling highlighting hand-painted floral porcelain detailing, installation ease, and durability."
+    },
+    {
+      "id": "a-plus-22",
+      "title": "Minimalist Gold Chain — Anti-Tarnish Craftsmanship",
+      "project": "Minimalist Gold Chain Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/22.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Jewelry",
+        "Luxury"
+      ],
+      "description": "Luminous silk-draped jewelry A+ module series highlighting stainless-steel core, gold finish, and minimalist proportions."
+    },
+    {
+      "id": "a-plus-23",
+      "title": "Double-Link Gold Pendant — Everyday Elegance",
+      "project": "Minimalist Gold Chain Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/23.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Jewelry",
+        "Luxury"
+      ],
+      "description": "Luminous silk-draped jewelry A+ module series highlighting stainless-steel core, gold finish, and minimalist proportions."
+    },
+    {
+      "id": "a-plus-24",
+      "title": "18K Gold-Plated Necklace — Styling & Layering Guide",
+      "project": "Minimalist Gold Chain Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/24.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Jewelry",
+        "Luxury"
+      ],
+      "description": "Luminous silk-draped jewelry A+ module series highlighting stainless-steel core, gold finish, and minimalist proportions."
+    },
+    {
+      "id": "a-plus-25",
+      "title": "Minimalist Gold Jewelry — Gift-Ready Presentation",
+      "project": "Minimalist Gold Chain Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/25.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Jewelry",
+        "Luxury"
+      ],
+      "description": "Luminous silk-draped jewelry A+ module series highlighting stainless-steel core, gold finish, and minimalist proportions."
+    },
+    {
+      "id": "a-plus-27",
+      "title": "Nature Sage Scrub — Gentle Exfoliation Texture",
+      "project": "Nature Sage Dewy Face Scrub",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/27.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Ayurvedic"
+      ],
+      "description": "Warm burgundy-and-gold Ayurvedic skincare A+ module set for Nature Sage Dewy Face Scrub with clean benefit iconography."
+    },
+    {
+      "id": "a-plus-28",
+      "title": "Nature Sage — Botanical Ingredients & Ritual",
+      "project": "Nature Sage Dewy Face Scrub",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/28.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Ayurvedic"
+      ],
+      "description": "Warm burgundy-and-gold Ayurvedic skincare A+ module set for Nature Sage Dewy Face Scrub with clean benefit iconography."
+    },
+    {
+      "id": "a-plus-29",
+      "title": "Nature Sage Dewy Scrub — Clean Skin Transformation",
+      "project": "Nature Sage Dewy Face Scrub",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/29.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Ayurvedic"
+      ],
+      "description": "Warm burgundy-and-gold Ayurvedic skincare A+ module set for Nature Sage Dewy Face Scrub with clean benefit iconography."
+    },
+    {
+      "id": "a-plus-30",
+      "title": "Nature Sage Skincare — Daily Exfoliation Routine",
+      "project": "Nature Sage Dewy Face Scrub",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/30.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Ayurvedic"
+      ],
+      "description": "Warm burgundy-and-gold Ayurvedic skincare A+ module set for Nature Sage Dewy Face Scrub with clean benefit iconography."
+    },
+    {
+      "id": "a-plus-32",
+      "title": "Kumkumadi Radiance Serum — Key Actives Breakdown",
+      "project": "Nature Sage Radiance Face Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/32.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Serum"
+      ],
+      "description": "Botanical saffron and wild turmeric A+ banner series crafted for Nature Sage Radiance Face Serum."
+    },
+    {
+      "id": "a-plus-33",
+      "title": "Nature Sage Serum — Dewy Glow Ritual Steps",
+      "project": "Nature Sage Radiance Face Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/33.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Serum"
+      ],
+      "description": "Botanical saffron and wild turmeric A+ banner series crafted for Nature Sage Radiance Face Serum."
+    },
+    {
+      "id": "a-plus-34",
+      "title": "Ayurvedic Glow Serum — Day & Night Application",
+      "project": "Nature Sage Radiance Face Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/34.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Serum"
+      ],
+      "description": "Botanical saffron and wild turmeric A+ banner series crafted for Nature Sage Radiance Face Serum."
+    },
+    {
+      "id": "a-plus-35",
+      "title": "Nature Sage Radiance — Pure Botanical Formulation",
+      "project": "Nature Sage Radiance Face Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/35.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Serum"
+      ],
+      "description": "Botanical saffron and wild turmeric A+ banner series crafted for Nature Sage Radiance Face Serum."
+    },
+    {
+      "id": "a-plus-37",
+      "title": "Goodly Peanut Butter — 27g Protein & Zero Palm Oil",
+      "project": "Goodly Protein Peanut Butter",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/37.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Nutrition",
+        "Food & Beverage"
+      ],
+      "description": "Vibrant pink-and-cream nutritional A+ showcase for Goodly Protein Fruit Blast Peanut Butter."
+    },
+    {
+      "id": "a-plus-38",
+      "title": "Goodly Protein — Creamy Nutty Texture Story",
+      "project": "Goodly Protein Peanut Butter",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/38.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Nutrition",
+        "Food & Beverage"
+      ],
+      "description": "Vibrant pink-and-cream nutritional A+ showcase for Goodly Protein Fruit Blast Peanut Butter."
+    },
+    {
+      "id": "a-plus-39",
+      "title": "Goodly Peanut Butter — Wholesome Breakfast Pairings",
+      "project": "Goodly Protein Peanut Butter",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/39.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Nutrition",
+        "Food & Beverage"
+      ],
+      "description": "Vibrant pink-and-cream nutritional A+ showcase for Goodly Protein Fruit Blast Peanut Butter."
+    },
+    {
+      "id": "a-plus-40",
+      "title": "Goodly Protein — Lab-Tested Clean Nutrition Grid",
+      "project": "Goodly Protein Peanut Butter",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/40.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Nutrition",
+        "Food & Beverage"
+      ],
+      "description": "Vibrant pink-and-cream nutritional A+ showcase for Goodly Protein Fruit Blast Peanut Butter."
+    },
+    {
+      "id": "a-plus-42",
+      "title": "Goodly Salted Rice Cakes — 26 kcal Per Cake Spec",
+      "project": "Goodly Protein Rice Cakes",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/42.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Healthy Snacks",
+        "Food & Beverage"
+      ],
+      "description": "Crisp teal-and-gold Amazon A+ banners for Goodly Protein Salted Wholegrain Brown Rice Cakes."
+    },
+    {
+      "id": "a-plus-43",
+      "title": "Goodly Rice Cakes — Smart Bread Alternative",
+      "project": "Goodly Protein Rice Cakes",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/43.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Healthy Snacks",
+        "Food & Beverage"
+      ],
+      "description": "Crisp teal-and-gold Amazon A+ banners for Goodly Protein Salted Wholegrain Brown Rice Cakes."
+    },
+    {
+      "id": "a-plus-44",
+      "title": "Goodly Protein Snacks — Topping & Meal Ideas",
+      "project": "Goodly Protein Rice Cakes",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/44.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Healthy Snacks",
+        "Food & Beverage"
+      ],
+      "description": "Crisp teal-and-gold Amazon A+ banners for Goodly Protein Salted Wholegrain Brown Rice Cakes."
+    },
+    {
+      "id": "a-plus-45",
+      "title": "Goodly Rice Cakes — Crunch & Wholegrain Purity",
+      "project": "Goodly Protein Rice Cakes",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/45.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Healthy Snacks",
+        "Food & Beverage"
+      ],
+      "description": "Crisp teal-and-gold Amazon A+ banners for Goodly Protein Salted Wholegrain Brown Rice Cakes."
+    },
+    {
+      "id": "a-plus-47",
+      "title": "Tasty Gold Oil — Immunity Booster Dynamic Splash",
+      "project": "Tasty Gold Multi-Source Oil",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/47.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Culinary",
+        "FMCG"
+      ],
+      "description": "High-impact FMCG culinary A+ banners featuring 3D oil splash visuals and Vitamin A, D, E fortification badges."
+    },
+    {
+      "id": "a-plus-48",
+      "title": "Tasty Gold — Cold-Filtered Nutrition Profile",
+      "project": "Tasty Gold Multi-Source Oil",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/48.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Culinary",
+        "FMCG"
+      ],
+      "description": "High-impact FMCG culinary A+ banners featuring 3D oil splash visuals and Vitamin A, D, E fortification badges."
+    },
+    {
+      "id": "a-plus-49",
+      "title": "Tasty Gold Multi-Source Oil — Heart-Friendly Cooking",
+      "project": "Tasty Gold Multi-Source Oil",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/49.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Culinary",
+        "FMCG"
+      ],
+      "description": "High-impact FMCG culinary A+ banners featuring 3D oil splash visuals and Vitamin A, D, E fortification badges."
+    },
+    {
+      "id": "a-plus-50",
+      "title": "Tasty Gold — High Smoke Point Kitchen Performance",
+      "project": "Tasty Gold Multi-Source Oil",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/50.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Culinary",
+        "FMCG"
+      ],
+      "description": "High-impact FMCG culinary A+ banners featuring 3D oil splash visuals and Vitamin A, D, E fortification badges."
+    },
+    {
+      "id": "a-plus-51",
+      "title": "Tasty Gold — Family Purity & Agmark Quality",
+      "project": "Tasty Gold Multi-Source Oil",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/51.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Culinary",
+        "FMCG"
+      ],
+      "description": "High-impact FMCG culinary A+ banners featuring 3D oil splash visuals and Vitamin A, D, E fortification badges."
+    },
+    {
+      "id": "a-plus-53",
+      "title": "Laxmi Vastu Pyramid — Shri Yantra & Rudraksha Grid",
+      "project": "Laxmi Vastu Pyramid",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/53.jpg",
+      "width": 1464,
+      "height": 600,
+      "aspectRatio": "2.44 / 1",
+      "wide": true,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Brand Story",
+        "Spiritual Decor"
+      ],
+      "description": "Wide 1464x600 Amazon Brand Story & A+ banners showcasing Shri Yantra, Gomati Chakra, Cowrie, Rudraksha, and Copper Coil craftsmanship."
+    },
+    {
+      "id": "a-plus-54",
+      "title": "Laxmi Vastu Pyramid — Home & Office Placement Guide",
+      "project": "Laxmi Vastu Pyramid",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/54.jpg",
+      "width": 1464,
+      "height": 600,
+      "aspectRatio": "2.44 / 1",
+      "wide": true,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Brand Story",
+        "Spiritual Decor"
+      ],
+      "description": "Wide 1464x600 Amazon Brand Story & A+ banners showcasing Shri Yantra, Gomati Chakra, Cowrie, Rudraksha, and Copper Coil craftsmanship."
+    },
+    {
+      "id": "a-plus-55",
+      "title": "Laxmi Vastu Pyramid — Handcrafted Resin & Copper Coil",
+      "project": "Laxmi Vastu Pyramid",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/55.jpg",
+      "width": 1464,
+      "height": 600,
+      "aspectRatio": "2.44 / 1",
+      "wide": true,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Brand Story",
+        "Spiritual Decor"
+      ],
+      "description": "Wide 1464x600 Amazon Brand Story & A+ banners showcasing Shri Yantra, Gomati Chakra, Cowrie, Rudraksha, and Copper Coil craftsmanship."
+    },
+    {
+      "id": "a-plus-56",
+      "title": "Laxmi Vastu Pyramid — Festive Prosperity Gift Story",
+      "project": "Laxmi Vastu Pyramid",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/56.jpg",
+      "width": 1464,
+      "height": 600,
+      "aspectRatio": "2.44 / 1",
+      "wide": true,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Brand Story",
+        "Spiritual Decor"
+      ],
+      "description": "Wide 1464x600 Amazon Brand Story & A+ banners showcasing Shri Yantra, Gomati Chakra, Cowrie, Rudraksha, and Copper Coil craftsmanship."
+    },
+    {
+      "id": "a-plus-58",
+      "title": "Koshur Kahwa — Pure Saffron & Whole Spice Blend",
+      "project": "Koshur Kashmiri Saffron Kahwa",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/58.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Gourmet Tea",
+        "Kashmiri"
+      ],
+      "description": "Editorial Kashmiri heritage A+ banners blending Dal Lake scenery, warm brass samovar styling, and saffron spice macro visuals."
+    },
+    {
+      "id": "a-plus-59",
+      "title": "Koshur Saffron Kahwa — 3-Step Brewing Ritual",
+      "project": "Koshur Kashmiri Saffron Kahwa",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/59.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Gourmet Tea",
+        "Kashmiri"
+      ],
+      "description": "Editorial Kashmiri heritage A+ banners blending Dal Lake scenery, warm brass samovar styling, and saffron spice macro visuals."
+    },
+    {
+      "id": "a-plus-60",
+      "title": "Koshur Gourmet Tea — Antioxidants & Warmth",
+      "project": "Koshur Kashmiri Saffron Kahwa",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/60.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Gourmet Tea",
+        "Kashmiri"
+      ],
+      "description": "Editorial Kashmiri heritage A+ banners blending Dal Lake scenery, warm brass samovar styling, and saffron spice macro visuals."
+    },
+    {
+      "id": "a-plus-61",
+      "title": "Koshur Kashmiri Kahwa — Artisanal Glass Jar Showcase",
+      "project": "Koshur Kashmiri Saffron Kahwa",
+      "category": "Packaging & Food Creatives",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/61.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Gourmet Tea",
+        "Kashmiri"
+      ],
+      "description": "Editorial Kashmiri heritage A+ banners blending Dal Lake scenery, warm brass samovar styling, and saffron spice macro visuals."
+    },
+    {
+      "id": "a-plus-63",
+      "title": "Coordinated Denim Jacket & Flare — Café Lookbook",
+      "project": "Teal Denim Co-ord Set",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/63.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Womenswear",
+        "Lookbook"
+      ],
+      "description": "Sunlit editorial womenswear A+ modules highlighting tailored contrast-stitch denim styling and casual sophistication."
+    },
+    {
+      "id": "a-plus-64",
+      "title": "Teal Contrast-Stitch Co-ord — Tailoring Details",
+      "project": "Teal Denim Co-ord Set",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/64.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Womenswear",
+        "Lookbook"
+      ],
+      "description": "Sunlit editorial womenswear A+ modules highlighting tailored contrast-stitch denim styling and casual sophistication."
+    },
+    {
+      "id": "a-plus-65",
+      "title": "Modern Casual Denim Set — Versatility & Fit",
+      "project": "Teal Denim Co-ord Set",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/65.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Womenswear",
+        "Lookbook"
+      ],
+      "description": "Sunlit editorial womenswear A+ modules highlighting tailored contrast-stitch denim styling and casual sophistication."
+    },
+    {
+      "id": "a-plus-66",
+      "title": "Denim Co-ord Lookbook — Breathable Cotton Comfort",
+      "project": "Teal Denim Co-ord Set",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/66.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Womenswear",
+        "Lookbook"
+      ],
+      "description": "Sunlit editorial womenswear A+ modules highlighting tailored contrast-stitch denim styling and casual sophistication."
+    },
+    {
+      "id": "a-plus-67",
+      "title": "Teal Denim Two-Piece — Day-to-Evening Styling",
+      "project": "Teal Denim Co-ord Set",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/67.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Womenswear",
+        "Lookbook"
+      ],
+      "description": "Sunlit editorial womenswear A+ modules highlighting tailored contrast-stitch denim styling and casual sophistication."
+    },
+    {
+      "id": "a-plus-69",
+      "title": "Ovelia Glow Serum — Brightening Actives Spotlight",
+      "project": "Ovelia Radiance Glow Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/69.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Botanical"
+      ],
+      "description": "Golden botanical skincare A+ banners for Ovelia Radiance Glow Serum with clean ingredient badges and dropper product staging."
+    },
+    {
+      "id": "a-plus-70",
+      "title": "Ovelia Skincare — Alpha-Arbutin & Niacinamide Care",
+      "project": "Ovelia Radiance Glow Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/70.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Botanical"
+      ],
+      "description": "Golden botanical skincare A+ banners for Ovelia Radiance Glow Serum with clean ingredient badges and dropper product staging."
+    },
+    {
+      "id": "a-plus-71",
+      "title": "Ovelia Radiance Serum — Smooth Even-Tone Ritual",
+      "project": "Ovelia Radiance Glow Serum",
+      "category": "Beauty & Skincare",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/71.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Skincare",
+        "Botanical"
+      ],
+      "description": "Golden botanical skincare A+ banners for Ovelia Radiance Glow Serum with clean ingredient badges and dropper product staging."
+    },
+    {
+      "id": "a-plus-73",
+      "title": "Neutral Patchwork Handbag — Hardware & Strap Detail",
+      "project": "Patchwork Structured Handbag",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/73.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Handbags",
+        "Accessories"
+      ],
+      "description": "Warm neutral fashion accessories A+ modules showcasing structured silhouette, metallic hardware, and patchwork textures."
+    },
+    {
+      "id": "a-plus-74",
+      "title": "Structured Top-Handle Bag — Spacious Interior Guide",
+      "project": "Patchwork Structured Handbag",
+      "category": "Fashion & Accessories",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/74.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Handbags",
+        "Accessories"
+      ],
+      "description": "Warm neutral fashion accessories A+ modules showcasing structured silhouette, metallic hardware, and patchwork textures."
+    },
+    {
+      "id": "a-plus-76",
+      "title": "Corduroy Plush Elephant — Ultra-Soft Stitching Detail",
+      "project": "Pink Elephant Plush Toy",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/76.png",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kids & Plush",
+        "Product Scale"
+      ],
+      "description": "Playful pastel nursery A+ series featuring clear 40cm scale indicators, soft corduroy textures, and warm kids-room staging."
+    },
+    {
+      "id": "a-plus-77",
+      "title": "Nursery Plush Toy — Child-Safe Cuddly Companion",
+      "project": "Pink Elephant Plush Toy",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/77.png",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kids & Plush",
+        "Product Scale"
+      ],
+      "description": "Playful pastel nursery A+ series featuring clear 40cm scale indicators, soft corduroy textures, and warm kids-room staging."
+    },
+    {
+      "id": "a-plus-78",
+      "title": "Elephant Plush — Nursery Decor & Gifting Story",
+      "project": "Pink Elephant Plush Toy",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/78.png",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kids & Plush",
+        "Product Scale"
+      ],
+      "description": "Playful pastel nursery A+ series featuring clear 40cm scale indicators, soft corduroy textures, and warm kids-room staging."
+    },
+    {
+      "id": "a-plus-80",
+      "title": "Toddler Winter Booties — Fleece Lining & Soft Grip",
+      "project": "Bunny Baby Booties",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/80.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kids Footwear",
+        "Lifestyle"
+      ],
+      "description": "Whimsical pastel infant footwear A+ graphics highlighting plush fleece warmth, bunny applique detail, and anti-skid soles."
+    },
+    {
+      "id": "a-plus-81",
+      "title": "Velcro Bunny Booties — Easy Slip-On Fit Callouts",
+      "project": "Bunny Baby Booties",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/81.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kids Footwear",
+        "Lifestyle"
+      ],
+      "description": "Whimsical pastel infant footwear A+ graphics highlighting plush fleece warmth, bunny applique detail, and anti-skid soles."
+    },
+    {
+      "id": "a-plus-82",
+      "title": "Kids Cozy Booties — Non-Slip Sole & Gift Styling",
+      "project": "Bunny Baby Booties",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "a-plus",
+      "image": "./assets/portfolio/a-plus/82.jpg",
+      "width": 970,
+      "height": 600,
+      "aspectRatio": "970 / 600",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Amazon A+",
+        "Kids Footwear",
+        "Lifestyle"
+      ],
+      "description": "Whimsical pastel infant footwear A+ graphics highlighting plush fleece warmth, bunny applique detail, and anti-skid soles."
+    },
+    {
+      "id": "graphical-02",
+      "title": "Vintage Coin Drop Chain — Warm Sunlit Drape",
+      "project": "Gold Coin Medallion Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/2.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Jewelry",
+        "Studio"
+      ],
+      "description": "Warm architectural linen-and-gold studio product photography compositions for coin charm jewelry."
+    },
+    {
+      "id": "graphical-03",
+      "title": "Gold Medallion Necklace — Clasp & Link Macro",
+      "project": "Gold Coin Medallion Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/3.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Jewelry",
+        "Studio"
+      ],
+      "description": "Warm architectural linen-and-gold studio product photography compositions for coin charm jewelry."
+    },
+    {
+      "id": "graphical-04",
+      "title": "Classic Coin Charm Necklace — Styling Flatlay",
+      "project": "Gold Coin Medallion Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/4.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Jewelry",
+        "Studio"
+      ],
+      "description": "Warm architectural linen-and-gold studio product photography compositions for coin charm jewelry."
+    },
+    {
+      "id": "graphical-05",
+      "title": "Gold Medallion Jewelry — Minimalist Showcase",
+      "project": "Gold Coin Medallion Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/5.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Jewelry",
+        "Studio"
+      ],
+      "description": "Warm architectural linen-and-gold studio product photography compositions for coin charm jewelry."
+    },
+    {
+      "id": "graphical-07",
+      "title": "Geetanjali Desi Ghee — Traditional Bilona Heritage",
+      "project": "Geetanjali A2 Desi Cow Ghee",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/7.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "FMCG",
+        "Packaging Visual",
+        "Food & Beverage"
+      ],
+      "description": "Authentic farm-to-jar packaging & outdoor composite visuals for Geetanjali Foods A2 Desi Cow Ghee."
+    },
+    {
+      "id": "graphical-08",
+      "title": "Geetanjali Foods Ghee — Pure Nutrition Callouts",
+      "project": "Geetanjali A2 Desi Cow Ghee",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/8.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "FMCG",
+        "Packaging Visual",
+        "Food & Beverage"
+      ],
+      "description": "Authentic farm-to-jar packaging & outdoor composite visuals for Geetanjali Foods A2 Desi Cow Ghee."
+    },
+    {
+      "id": "graphical-09",
+      "title": "Geetanjali A2 Ghee — Kitchen & Ayurvedic Benefits",
+      "project": "Geetanjali A2 Desi Cow Ghee",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/9.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "FMCG",
+        "Packaging Visual",
+        "Food & Beverage"
+      ],
+      "description": "Authentic farm-to-jar packaging & outdoor composite visuals for Geetanjali Foods A2 Desi Cow Ghee."
+    },
+    {
+      "id": "graphical-11",
+      "title": "Popzy Bitez — Roasted Sabudana Chaat Masala Burst",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/11.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-12",
+      "title": "Popzy Bitez — Pink Salt & Pepper Jar Render",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/12.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-13",
+      "title": "Popzy Bitez — Tangy Tomato Bold Crunch Ad",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/13.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-14",
+      "title": "Popzy Bitez — Mint & Pudina Crisp Visual",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/14.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-15",
+      "title": "Popzy Bitez — Hot & Spicy Peri Peri Jar Flames",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/15.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-16",
+      "title": "Popzy Bitez — Guilt-Free Snacking Calorie Card",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/16.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-17",
+      "title": "Popzy Bitez — Tangy Tomato Flavor Splash",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/17.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-18",
+      "title": "Popzy Bitez — Chaat Masala Jar & Bowl Composition",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/18.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-19",
+      "title": "Popzy Bitez — Peri Peri Makhana Dynamic Jar",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/19.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-20",
+      "title": "Popzy Bitez — Roasted Foxnuts Crunch Infographic",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/20.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-21",
+      "title": "Popzy Bitez — Packaging Lineup & Flavor Range",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/21.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-22",
+      "title": "Popzy Bitez — Comic Spice Explosion Creative",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/22.jpg",
+      "width": 750,
+      "height": 750,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-23",
+      "title": "Popzy Bitez — Healthy Evening Snack Lifestyle",
+      "project": "Popzy Bitez Makhana & Snacks",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/23.jpg",
+      "width": 750,
+      "height": 750,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Packaging Design",
+        "Ad Creative",
+        "FMCG"
+      ],
+      "description": "High-energy snack packaging mockups and explosion ad creatives for Popzy Bitez Makhana & Sabudana pouches and jars."
+    },
+    {
+      "id": "graphical-25",
+      "title": "Loban & Dhoop Burner — Heat-Resistant Wooden Handle",
+      "project": "Traditional Dhuni Incense Burner",
+      "category": "A+ Brand Stories & Lifestyle",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/25.jpg",
+      "width": 1600,
+      "height": 1600,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Infographic",
+        "Home & Spiritual",
+        "Lifestyle"
+      ],
+      "description": "Atmospheric temple-lit product infographic visuals showcasing dhoop/loban dhuni burner craft and ergonomic wooden handle."
+    },
+    {
+      "id": "graphical-27",
+      "title": "Tropical Leopard Quilted Bag — Travel Organizer",
+      "project": "Quilted Botanical Leopard Pouches",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/27.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Accessories",
+        "Lifestyle"
+      ],
+      "description": "Editorial vanity-table product compositions for vibrant printed quilted cotton cosmetic and travel pouches."
+    },
+    {
+      "id": "graphical-28",
+      "title": "Quilted Zippered Pouch — Stitching & Fabric Detail",
+      "project": "Quilted Botanical Leopard Pouches",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/28.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Accessories",
+        "Lifestyle"
+      ],
+      "description": "Editorial vanity-table product compositions for vibrant printed quilted cotton cosmetic and travel pouches."
+    },
+    {
+      "id": "graphical-29",
+      "title": "Printed Cotton Makeup Pouch — Gift Trio Layout",
+      "project": "Quilted Botanical Leopard Pouches",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/29.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Accessories",
+        "Lifestyle"
+      ],
+      "description": "Editorial vanity-table product compositions for vibrant printed quilted cotton cosmetic and travel pouches."
+    },
+    {
+      "id": "graphical-30",
+      "title": "Vibrant Quilted Vanity Pouch — Capacity Showcase",
+      "project": "Quilted Botanical Leopard Pouches",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/30.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Product Visual",
+        "Accessories",
+        "Lifestyle"
+      ],
+      "description": "Editorial vanity-table product compositions for vibrant printed quilted cotton cosmetic and travel pouches."
+    },
+    {
+      "id": "graphical-32",
+      "title": "Pearl-Drop Silk Hair Bow — Delicate Pastel Flatlay",
+      "project": "Organza Ribbon Hair Accessories",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/32.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Infographic",
+        "Hair Accessories",
+        "Boutique"
+      ],
+      "description": "Romantic pastel boutique product infographics featuring custom icon badges and hand-lettered accent typography."
+    },
+    {
+      "id": "graphical-34",
+      "title": "Reflective Gold Drop Earrings — Warm Satin Drape",
+      "project": "Minimalist Gold Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/34.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Editorial",
+        "Product Visual"
+      ],
+      "description": "High-gloss sculptural gold earring visuals styled on travertine marble and soft champagne satin."
+    },
+    {
+      "id": "graphical-35",
+      "title": "Modern Molten Gold Earrings — Feature Breakdown",
+      "project": "Minimalist Gold Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/35.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Editorial",
+        "Product Visual"
+      ],
+      "description": "High-gloss sculptural gold earring visuals styled on travertine marble and soft champagne satin."
+    },
+    {
+      "id": "graphical-36",
+      "title": "Statement Gold Earrings — Minimalist Styling",
+      "project": "Minimalist Gold Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/36.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Editorial",
+        "Product Visual"
+      ],
+      "description": "High-gloss sculptural gold earring visuals styled on travertine marble and soft champagne satin."
+    },
+    {
+      "id": "graphical-38",
+      "title": "Classic Light-Wash Denim — Urban Lifestyle Post",
+      "project": "Denim & Street Editorial",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/38.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Fashion Editorial",
+        "Social Creative",
+        "Apparel"
+      ],
+      "description": "Moody European café editorial fashion graphics pairing clean serif typography with contemporary denim styling."
+    },
+    {
+      "id": "graphical-39",
+      "title": "Minimalist Everyday Denim — Editorial Typography",
+      "project": "Denim & Street Editorial",
+      "category": "Fashion & Accessories",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/39.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Fashion Editorial",
+        "Social Creative",
+        "Apparel"
+      ],
+      "description": "Moody European café editorial fashion graphics pairing clean serif typography with contemporary denim styling."
+    },
+    {
+      "id": "graphical-41",
+      "title": "Koshur A-Grade Pure Saffron — Valley Harvest Scene",
+      "project": "Koshur Kashmiri Mongra Saffron",
+      "category": "Packaging & Food Creatives",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/41.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Gourmet",
+        "Packaging Visual",
+        "Kashmiri"
+      ],
+      "description": "Lush saffron-field product visual compositions highlighting Koshur Kashmiri Mongra Saffron A-grade purity."
+    },
+    {
+      "id": "graphical-44",
+      "title": "Ovelia Brightening Drops — Amla & Pomegranate Ritual",
+      "project": "Ovelia Botanical Serum Infographics",
+      "category": "Beauty & Skincare",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/44.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Skincare",
+        "Ingredient Infographic",
+        "Beauty"
+      ],
+      "description": "Botanical ingredient callout infographics highlighting Amla, Pomegranate, Lotus, and Licorice Root extracts."
+    },
+    {
+      "id": "graphical-46",
+      "title": "Malachite Clover Necklace & Ring — Luxury Styling",
+      "project": "Anti-Tarnish Emerald Clover Jewelry",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/46.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Anti-Tarnish",
+        "Model Editorial"
+      ],
+      "description": "Warm editorial jewelry portraits with circular wrist-inset zoom details for anti-tarnish emerald clover sets."
+    },
+    {
+      "id": "graphical-47",
+      "title": "Waterproof Gold Clover Set — Everyday Durability",
+      "project": "Anti-Tarnish Emerald Clover Jewelry",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/47.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Anti-Tarnish",
+        "Model Editorial"
+      ],
+      "description": "Warm editorial jewelry portraits with circular wrist-inset zoom details for anti-tarnish emerald clover sets."
+    },
+    {
+      "id": "graphical-49",
+      "title": "Layered Gold Bead & Heart Necklace — Feature Guide",
+      "project": "Pearl & Gold Heart Layered Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/49.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Infographic",
+        "Macro"
+      ],
+      "description": "Macro craftsmanship 4-up detail grid and layered chain styling visuals for pink heart crystal jewelry."
+    },
+    {
+      "id": "graphical-51",
+      "title": "Pearl-Framed Heart Pendant — Blush Floral Composition",
+      "project": "Sparkling Heart Pendant Infographics",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/51.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Infographic",
+        "Floral"
+      ],
+      "description": "Blush pink floral jewelry infographics highlighting layered chain length, pearl border, and lightweight wear."
+    },
+    {
+      "id": "graphical-53",
+      "title": "Mint & Rose Stone Necklace — Velvet Bust Showcase",
+      "project": "Pastel Gemstone Heritage Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/53.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Ethnic Fusion",
+        "Editorial"
+      ],
+      "description": "Festive ethnic-fusion jewelry visuals pairing pastel pink & mint stone gold necklaces with editorial portraits."
+    },
+    {
+      "id": "graphical-54",
+      "title": "Heritage Gold Drop Earrings & Necklace — Detail View",
+      "project": "Pastel Gemstone Heritage Necklace",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/54.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Ethnic Fusion",
+        "Editorial"
+      ],
+      "description": "Festive ethnic-fusion jewelry visuals pairing pastel pink & mint stone gold necklaces with editorial portraits."
+    },
+    {
+      "id": "graphical-56",
+      "title": "Sparkling CZ Drop Earrings — Golden Hour Portrait",
+      "project": "Crystal Chandelier Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/56.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Bridal & Festive",
+        "Studio"
+      ],
+      "description": "Sculptural bust and velvet gift-box studio compositions for bridal and festive crystal chandelier earrings."
+    },
+    {
+      "id": "graphical-57",
+      "title": "Bridal Crystal Statement Earrings — Facet Detail",
+      "project": "Crystal Chandelier Statement Earrings",
+      "category": "Jewelry & Luxury Visuals",
+      "folder": "graphical",
+      "image": "./assets/portfolio/graphical/57.jpg",
+      "width": 1500,
+      "height": 1500,
+      "aspectRatio": "1 / 1",
+      "wide": false,
+      "featured": false,
+      "tags": [
+        "Jewelry",
+        "Bridal & Festive",
+        "Studio"
+      ],
+      "description": "Sculptural bust and velvet gift-box studio compositions for bridal and festive crystal chandelier earrings."
+    }
+  ]
+}

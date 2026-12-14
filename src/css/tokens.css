@@ -1,0 +1,53 @@
+:root {
+  /* Core Palette — Pure Black, Vibe Purple, Crisp White */
+  --bg-black: #000000;
+  --bg-elevated: #09060e;
+  --accent-purple: #AC58E9;
+  --accent-lavender: #D4A5FF;
+  --accent-deep: #6b21a8;
+  --text-white: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.78);
+  --text-muted: rgba(255, 255, 255, 0.54);
+
+  /* Frosted Glass Surface Tokens */
+  --glass-bg: rgba(16, 12, 24, 0.56);
+  --glass-bg-strong: rgba(12, 9, 18, 0.78);
+  --glass-bg-tint: rgba(172, 88, 233, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-purple: rgba(172, 88, 233, 0.42);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(172, 88, 233, 0.14);
+  --glass-blur: blur(20px) saturate(165%);
+
+  /* Typography */
+  --font-display: 'Syne', 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Scroll-Driven Choreography Defaults (Updated ONLY on scroll/resize by JS) */
+  --scroll-progress: 0;
+  --stage-progress: 0;
+  --hero-fade: 1;
+  --name-y: 0px;
+  --name-scale: 1;
+  --name-glow: 0;
+  --name-target-scale: 1.72;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --max-width: 1320px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --name-target-scale: 1.44;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --name-target-scale: 1.24;
+  }
+}
