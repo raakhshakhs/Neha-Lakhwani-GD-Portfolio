@@ -1,0 +1,576 @@
+/* =========================================================
+   HOME CINEMA: LETTER-BY-LETTER GLOW + MULTI-ACT SCROLL + HORIZONTAL GLIDE
+   ========================================================= */
+.hero-stage {
+  position: relative;
+  min-height: 310dvh;
+  width: 100%;
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 84px 24px 44px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle 460px at 50% 44%, rgba(172, 88, 233, 0.25) 0%, transparent 72%),
+    radial-gradient(circle 760px at 50% 54%, rgba(212, 165, 255, 0.08) 0%, transparent 75%);
+  opacity: calc(0.8 + var(--act3-glow, 0) * 0.2);
+}
+
+.hero-grid-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 68px 68px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 50%, #000 30%, transparent 90%);
+  opacity: calc(0.65 * var(--act1-opacity, 1));
+}
+
+.hero-act {
+  grid-area: 1 / 1;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1020px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: opacity, transform;
+}
+
+/* =========================================================
+   ACT 1: OPENING HERO ("PORTFOLIO" LETTER-BY-LETTER + EDGE SWEEP)
+   ========================================================= */
+.act-intro {
+  opacity: var(--act1-opacity, 1);
+  transform: translate3d(0, var(--act1-y, 0px), 0);
+  pointer-events: auto;
+}
+
+.hero-roles-pill {
+  margin-bottom: 22px;
+  padding: 8px 18px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.hero-portfolio-title {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 10.6vw, 7.8rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  user-select: none;
+}
+
+.portfolio-word {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.015em;
+  padding: 6px 14px;
+  border-radius: 22px;
+}
+
+/* Moving luminous edge sweep around/across PORTFOLIO (paused when offscreen) */
+.portfolio-word::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 24px;
+  padding: 1.5px;
+  background: linear-gradient(
+    115deg,
+    transparent 15%,
+    rgba(172, 88, 233, 0.78) 38%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(212, 165, 255, 0.72) 62%,
+    transparent 85%
+  );
+  background-size: 260% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.75;
+  pointer-events: none;
+  animation: edge-sweep 4.2s linear infinite;
+  animation-play-state: paused;
+}
+
+.hero-stage.is-hero-visible .portfolio-word::before {
+  animation-play-state: running;
+}
+
+.portfolio-letter {
+  display: inline-block;
+  background: linear-gradient(
+    115deg,
+    #FFFFFF 20%,
+    #F3E2FF 44%,
+    #AC58E9 55%,
+    #FFFFFF 72%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 0 16px rgba(172, 88, 233, 0.58))
+    drop-shadow(0 0 38px rgba(172, 88, 233, 0.28));
+  animation: letter-glint 4.2s linear infinite;
+  animation-play-state: paused;
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--letter-idx, 0) * 110ms);
+}
+
+.hero-stage.is-hero-visible .portfolio-letter {
+  animation-play-state: running;
+}
+
+html.has-js .portfolio-word:not(.is-revealed) .portfolio-letter {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.92);
+}
+
+html.has-js .portfolio-word.is-revealed .portfolio-letter {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes edge-sweep {
+  0% { background-position: 200% 0; }
+  100% { background-position: -60% 0; }
+}
+
+@keyframes letter-glint {
+  0% { background-position: 180% 0; }
+  100% { background-position: -80% 0; }
+}
+
+/* Glowing Frosted Stats Strip */
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  max-width: 780px;
+}
+
+.stat-glass-card {
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.8vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.08;
+  background: linear-gradient(135deg, #FFFFFF 28%, var(--accent-lavender) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   ACT 2: DESIGNER CRAFT & MASTERY PANEL
+   ========================================================= */
+.act-craft {
+  opacity: var(--act2-opacity, 0);
+  transform: translate3d(0, var(--act2-y, 48px), 0) scale(var(--act2-scale, 0.96));
+  pointer-events: none;
+}
+
+.craft-panel {
+  width: 100%;
+  max-width: 860px;
+  padding: 36px 32px;
+  border-radius: var(--radius-lg);
+}
+
+.craft-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.craft-headline em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  color: var(--accent-lavender);
+}
+
+.craft-sub {
+  color: var(--text-secondary);
+  font-size: 15px;
+  max-width: 640px;
+  margin: 0 auto 22px;
+}
+
+.craft-tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* =========================================================
+   ACT 3: DELAYED CREATIVE "NEHA LAKHWANI" SIGNATURE REVEAL
+   ========================================================= */
+.act-signature {
+  opacity: var(--act3-opacity, 0);
+  transform: translate3d(0, var(--act3-y, 44px), 0) scale(var(--act3-scale, 0.9));
+  pointer-events: none;
+}
+
+.signature-card {
+  padding: 42px 48px;
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(172, 88, 233, calc(0.14 + var(--act3-glow, 0) * 0.22)), transparent 68%),
+    rgba(11, 8, 18, 0.72);
+  backdrop-filter: blur(24px) saturate(175%);
+  -webkit-backdrop-filter: blur(24px) saturate(175%);
+  border: 1px solid rgba(212, 165, 255, calc(0.24 + var(--act3-glow, 0) * 0.42));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 calc(28px + var(--act3-glow, 0) * 44px) rgba(172, 88, 233, calc(0.18 + var(--act3-glow, 0) * 0.32)),
+    0 28px 66px rgba(0, 0, 0, 0.84);
+}
+
+.signature-kicker {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent-lavender);
+  margin-bottom: 12px;
+}
+
+.signature-name {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: calc(0.08em - var(--act3-glow, 0) * 0.1em);
+  color: var(--text-white);
+  text-shadow:
+    0 0 calc(18px + var(--act3-glow, 0) * 28px) rgba(172, 88, 233, calc(0.38 + var(--act3-glow, 0) * 0.46)),
+    0 0 42px rgba(255, 255, 255, 0.18);
+  margin-bottom: 14px;
+}
+
+.signature-name em {
+  font-style: italic;
+  color: var(--accent-lavender);
+}
+
+.signature-sub {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom, 22px));
+  left: 50%;
+  transform: translate3d(-50%, calc((1 - var(--act1-opacity, 1)) * 18px), 0);
+  z-index: 4;
+  opacity: var(--act1-opacity, 1);
+  pointer-events: none;
+}
+
+/* =========================================================
+   ACT 4: VERTICAL-TO-HORIZONTAL SCROLL REEL SECTION
+   ========================================================= */
+.horizontal-stage {
+  position: relative;
+  min-height: 250dvh;
+  width: 100%;
+}
+
+.horizontal-sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 88px 0 36px;
+  overflow: hidden;
+}
+
+.horizontal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.horizontal-track-viewport {
+  width: 100%;
+  overflow: hidden;
+  padding: 12px 24px 20px;
+}
+
+.horizontal-track {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+  width: max-content;
+  transform: translate3d(var(--h-track-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+.h-reel-card {
+  width: clamp(270px, 31vw, 390px);
+  flex-shrink: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-white);
+  background: rgba(13, 9, 20, 0.86);
+  border: 1px solid rgba(212, 165, 255, 0.28);
+  box-shadow: 0 0 28px rgba(172, 88, 233, 0.16), 0 18px 44px rgba(0, 0, 0, 0.75);
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.h-reel-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 165, 255, 0.72);
+  box-shadow: 0 0 40px rgba(172, 88, 233, 0.34), 0 24px 52px rgba(0, 0, 0, 0.84);
+}
+
+.h-reel-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #06040a;
+}
+
+.h-reel-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.h-reel-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(8, 5, 14, 0.8);
+  border: 1px solid rgba(212, 165, 255, 0.42);
+  color: var(--accent-lavender);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.h-reel-body {
+  padding: 16px 18px 18px;
+}
+
+.h-reel-body h3 {
+  font-family: var(--font-display);
+  font-size: 16.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.h-reel-body p {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   CATEGORY PORTALS & CINEMA TEASER (BELOW HORIZONTAL STAGE)
+   ========================================================= */
+.portals-section {
+  padding: 46px 0 38px;
+}
+
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.portal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  text-decoration: none;
+  color: var(--text-white);
+}
+
+.portal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.portal-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-lavender);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(172, 88, 233, 0.16);
+  border: 1px solid rgba(212, 165, 255, 0.35);
+}
+
+.portal-card h3 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.portal-card p {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+
+.portal-cta {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-lavender);
+}
+
+.reel-teaser-section {
+  padding: 22px 0 36px;
+}
+
+.reel-teaser-card {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+  border-radius: 28px;
+}
+
+.reel-teaser-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(212, 165, 255, 0.35);
+  box-shadow: 0 0 30px rgba(172, 88, 233, 0.25);
+  background: #06040a;
+}
+
+.reel-teaser-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-word::before,
+  .portfolio-letter {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .portals-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reel-teaser-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero-stage {
+    min-height: 270dvh;
+  }
+  .hero-sticky {
+    padding: 78px 14px 36px;
+  }
+  .hero-portfolio-title {
+    font-size: clamp(1.85rem, 9.2vw, 3.3rem);
+    margin-bottom: 18px;
+  }
+  .portfolio-word {
+    padding: 4px 10px;
+  }
+  .hero-stats-grid {
+    gap: 8px;
+  }
+  .stat-glass-card {
+    padding: 12px 8px;
+  }
+  .stat-label {
+    font-size: 10.5px;
+  }
+  .craft-panel {
+    padding: 24px 18px;
+  }
+  .signature-card {
+    padding: 28px 20px;
+  }
+  .horizontal-stage {
+    min-height: 215dvh;
+  }
+  .portals-grid {
+    grid-template-columns: 1fr;
+  }
+  .reel-teaser-card {
+    padding: 22px 18px;
+  }
+}

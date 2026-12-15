@@ -1,16 +1,19 @@
+import "../css/tokens.css";
+import "../css/typography.css";
+import "../css/glass.css";
+import "../css/base.css";
 import "../css/admin.css";
+
 import {
   appState,
   DEFAULT_SITE_CONFIG,
   getEffectiveCategories,
-  unlockAdminPersistence,
+  fetchInitialRemotePortfolio,
   saveAllToLocal,
   saveGhCreds,
   showToast,
   escapeHtml
 } from "./state.js";
-import { applySiteConfig, renderFilterTabs, renderGallery } from "./gallery.js";
-import { refreshScrollChoreography } from "./scroll-choreography.js";
 import {
   buildPortfolioDataPayload,
   triggerDownloadFile,
@@ -18,43 +21,63 @@ import {
   pullLatestFromGitHub,
   pushPortfolioToGitHub
 } from "./github-sync.js";
+import { exportSingleFileViewOnlyHtml } from "./view-only-exporter.js";
 
-let adminInitialized = false;
-let pendingNewImageData = "";
-let pendingNewImageDims = { w: 1200, h: 900 };
+let pendingNewThumbData = "";
+let pendingNewFullData = "";
+let pendingNewDims = { w: 1200, h: 900 };
 let pendingRowItemId = null;
 
 function getRequiredDimensions(isWide) {
   return isWide
-    ? { w: 1600, h: 900, aspect: "16 / 9", label: "1600 × 900 px (Featured Wide 16:9)" }
-    : { w: 1200, h: 900, aspect: "4 / 3", label: "1200 × 900 px (Standard 4:3)" };
+    ? { w: 1600, h: 900, label: "1600 × 900 px (Featured Wide 16:9)" }
+    : { w: 1200, h: 900, label: "1200 × 900 px (Standard 4:3)" };
 }
 
-function processUploadedImage(file, maxW, maxH, preservePng = false) {
+function resizeCanvasDataUrl(img, maxDim, preferPng) {
+  const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.max(1, Math.round(img.width * scale));
+  canvas.height = Math.max(1, Math.round(img.height * scale));
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  // Prefer WebP for ultra-light weight, fallback to JPEG/PNG
+  const mime = preferPng ? "image/png" : "image/webp";
+  let dataUrl = canvas.toDataURL(mime, 0.8);
+  if (!dataUrl.startsWith("data:image/webp") && !preferPng) {
+    dataUrl = canvas.toDataURL("image/jpeg", 0.84);
+  }
+  return { dataUrl, w: canvas.width, h: canvas.height };
+}
+
+function processUploadedImage(file, maxW, maxH) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
       if (file.type === "image/svg+xml") {
-        resolve({ dataUrl: reader.result, origW: maxW, origH: maxH, outW: maxW, outH: maxH });
+        resolve({
+          thumbUrl: reader.result,
+          fullUrl: reader.result,
+          origW: maxW,
+          origH: maxH,
+          outW: maxW,
+          outH: maxH
+        });
         return;
       }
       const img = new Image();
       img.onload = () => {
-        const origW = img.width;
-        const origH = img.height;
-        const scale = Math.min(1, maxW / origW, maxH / origH);
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(origW * scale));
-        canvas.height = Math.max(1, Math.round(origH * scale));
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        const mime = preservePng && file.type === "image/png" ? "image/png" : "image/jpeg";
+        const preferPng = file.type === "image/png";
+        const full = resizeCanvasDataUrl(img, Math.max(maxW, maxH), preferPng);
+        const thumb = resizeCanvasDataUrl(img, 560, false);
         resolve({
-          dataUrl: canvas.toDataURL(mime, 0.86),
-          origW,
-          origH,
-          outW: canvas.width,
-          outH: canvas.height
+          thumbUrl: thumb.dataUrl,
+          fullUrl: full.dataUrl,
+          origW: img.width,
+          origH: img.height,
+          outW: full.w,
+          outH: full.h
         });
       };
       img.onerror = reject;
@@ -127,9 +150,14 @@ function populateAdminInputs() {
 
   setInputValue("cfg-name", cfg.name || DEFAULT_SITE_CONFIG.name);
   setInputValue("cfg-hero-title", cfg.heroTitle || DEFAULT_SITE_CONFIG.heroTitle);
-  const roles = Array.isArray(cfg.roles) ? cfg.roles : DEFAULT_SITE_CONFIG.roles;
-  setInputValue("cfg-role-1", roles[0] || "Graphic Designer");
-  setInputValue("cfg-role-2", roles[1] || "UX Specialist");
+  setInputValue(
+    "cfg-roles",
+    (Array.isArray(cfg.roles) ? cfg.roles : DEFAULT_SITE_CONFIG.roles).join(", ")
+  );
+  setInputValue(
+    "cfg-tools",
+    (Array.isArray(cfg.tools) ? cfg.tools : DEFAULT_SITE_CONFIG.tools).join(", ")
+  );
   setInputValue("cfg-name-kicker", cfg.nameKicker || DEFAULT_SITE_CONFIG.nameKicker);
   setInputValue("cfg-name-subline", cfg.nameSubline || DEFAULT_SITE_CONFIG.nameSubline);
 
@@ -141,17 +169,19 @@ function populateAdminInputs() {
   setInputValue("cfg-stat-clients-val", stats[2]?.value ?? "100+");
   setInputValue("cfg-stat-clients-label", stats[2]?.label ?? "Satisfied Clients");
 
-  setInputValue("cfg-about-heading", cfg.aboutHeading || "");
-  setInputValue("cfg-about-sub", cfg.aboutSub || "");
-  setInputValue("cfg-gallery-heading", cfg.galleryHeading || "");
-  setInputValue("cfg-gallery-sub", cfg.gallerySub || "");
+  setInputValue("cfg-about-heading", cfg.aboutHeading || DEFAULT_SITE_CONFIG.aboutHeading);
+  setInputValue("cfg-about-bio", cfg.aboutBio || DEFAULT_SITE_CONFIG.aboutBio);
+  setInputValue("cfg-gallery-heading", cfg.galleryHeading || DEFAULT_SITE_CONFIG.galleryHeading);
+  setInputValue("cfg-gallery-sub", cfg.gallerySub || DEFAULT_SITE_CONFIG.gallerySub);
   setInputValue("cfg-categories", getEffectiveCategories().join(", "));
+  setInputValue("cfg-showreel-url", cfg.showreelUrl || DEFAULT_SITE_CONFIG.showreelUrl);
 
-  setInputValue("cfg-contact-heading", cfg.contactHeading || "");
-  setInputValue("cfg-contact-desc", cfg.contactDesc || "");
+  setInputValue("cfg-contact-heading", cfg.contactHeading || DEFAULT_SITE_CONFIG.contactHeading);
+  setInputValue("cfg-contact-desc", cfg.contactDesc || DEFAULT_SITE_CONFIG.contactDesc);
   setInputValue("cfg-email", cfg.email || DEFAULT_SITE_CONFIG.email);
+  setInputValue("cfg-phone", cfg.phone || DEFAULT_SITE_CONFIG.phone);
   setInputValue("cfg-drive-url", cfg.driveUrl || DEFAULT_SITE_CONFIG.driveUrl);
-  setInputValue("cfg-footer-text", cfg.footerText || "");
+  setInputValue("cfg-footer-text", cfg.footerText || DEFAULT_SITE_CONFIG.footerText);
 
   setInputValue("cfg-col-bg", cfg.colBg || "#000000");
   setInputValue("cfg-col-accent", cfg.colAccent || "#AC58E9");
@@ -176,31 +206,44 @@ function collectAdminConfigFromInputs() {
   cfg.name = getInputValue("cfg-name").trim() || DEFAULT_SITE_CONFIG.name;
   cfg.heroTitle = getInputValue("cfg-hero-title").trim() || DEFAULT_SITE_CONFIG.heroTitle;
 
-  const r1 = getInputValue("cfg-role-1").trim() || "Graphic Designer";
-  const r2 = getInputValue("cfg-role-2").trim() || "UX Specialist";
-  cfg.roles = [r1, r2];
-  cfg.role = `${r1} & ${r2}`;
+  const parsedRoles = getInputValue("cfg-roles")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parsedRoles.length) {
+    cfg.roles = parsedRoles;
+    cfg.role = parsedRoles.join(" • ");
+  }
+
+  const parsedTools = getInputValue("cfg-tools")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parsedTools.length) cfg.tools = parsedTools;
 
   cfg.nameKicker = getInputValue("cfg-name-kicker").trim();
   cfg.nameSubline = getInputValue("cfg-name-subline").trim();
 
   cfg.stats = [
     {
+      id: "exp",
       value: getInputValue("cfg-stat-exp-val").trim() || "2.5+",
       label: getInputValue("cfg-stat-exp-label").trim() || "Years Experience"
     },
     {
+      id: "projects",
       value: getInputValue("cfg-stat-proj-val").trim() || "80+",
       label: getInputValue("cfg-stat-proj-label").trim() || "Projects Completed"
     },
     {
+      id: "clients",
       value: getInputValue("cfg-stat-clients-val").trim() || "100+",
       label: getInputValue("cfg-stat-clients-label").trim() || "Satisfied Clients"
     }
   ];
 
   cfg.aboutHeading = getInputValue("cfg-about-heading").trim();
-  cfg.aboutSub = getInputValue("cfg-about-sub").trim();
+  cfg.aboutBio = getInputValue("cfg-about-bio").trim();
   cfg.galleryHeading = getInputValue("cfg-gallery-heading").trim();
   cfg.gallerySub = getInputValue("cfg-gallery-sub").trim();
 
@@ -210,9 +253,11 @@ function collectAdminConfigFromInputs() {
     .filter(Boolean);
   if (parsedCats.length) cfg.categories = parsedCats;
 
+  cfg.showreelUrl = getInputValue("cfg-showreel-url").trim() || DEFAULT_SITE_CONFIG.showreelUrl;
   cfg.contactHeading = getInputValue("cfg-contact-heading").trim();
   cfg.contactDesc = getInputValue("cfg-contact-desc").trim();
   cfg.email = getInputValue("cfg-email").trim() || DEFAULT_SITE_CONFIG.email;
+  cfg.phone = getInputValue("cfg-phone").trim() || DEFAULT_SITE_CONFIG.phone;
   cfg.driveUrl = getInputValue("cfg-drive-url").trim() || DEFAULT_SITE_CONFIG.driveUrl;
   cfg.footerText = getInputValue("cfg-footer-text").trim();
 
@@ -254,6 +299,7 @@ function renderAdminItemList() {
       if (!filterText) return true;
       return (
         String(item.title || "").toLowerCase().includes(filterText) ||
+        String(item.project || "").toLowerCase().includes(filterText) ||
         String(item.category || "").toLowerCase().includes(filterText) ||
         String(item.description || "").toLowerCase().includes(filterText)
       );
@@ -272,8 +318,9 @@ function renderAdminItemList() {
             `<option value="${escapeHtml(c)}" ${item.category === c ? "selected" : ""}>${escapeHtml(c)}</option>`
         )
         .join("");
-      const thumb = item.image
-        ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+      const thumbSrc = item.thumb || item.image || "";
+      const thumb = thumbSrc
+        ? `<img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
         : `<span>No Image</span>`;
       const dimsLabel = item.width && item.height ? `${item.width}×${item.height} px` : "Auto";
 
@@ -316,8 +363,6 @@ function renderAdminItemList() {
     row.querySelector(".edit-cat")?.addEventListener("change", (e) => {
       item.category = e.target.value;
       saveAllToLocal(true);
-      renderFilterTabs();
-      renderGallery();
     });
     row.querySelector(".edit-desc")?.addEventListener("input", (e) => {
       item.description = e.target.value;
@@ -325,7 +370,6 @@ function renderAdminItemList() {
     row.querySelector(".edit-layout")?.addEventListener("change", (e) => {
       item.wide = e.target.value === "wide";
       saveAllToLocal(true);
-      renderGallery();
     });
   });
 
@@ -335,7 +379,6 @@ function renderAdminItemList() {
       if (i > 0) {
         [appState.items[i - 1], appState.items[i]] = [appState.items[i], appState.items[i - 1]];
         saveAllToLocal(true);
-        renderGallery();
         renderAdminItemList();
       }
     });
@@ -347,7 +390,6 @@ function renderAdminItemList() {
       if (i < appState.items.length - 1) {
         [appState.items[i + 1], appState.items[i]] = [appState.items[i], appState.items[i + 1]];
         saveAllToLocal(true);
-        renderGallery();
         renderAdminItemList();
       }
     });
@@ -375,30 +417,10 @@ function renderAdminItemList() {
     btn.addEventListener("click", () => {
       appState.items = appState.items.filter((x) => x.id !== btn.dataset.id);
       saveAllToLocal(true);
-      renderFilterTabs();
-      renderGallery();
       renderAdminItemList();
       showToast("Portfolio item removed.");
     });
   });
-}
-
-export function openAdminDashboard() {
-  unlockAdminPersistence();
-  populateAdminInputs();
-  renderAdminItemList();
-  const backdrop = document.getElementById("admin-backdrop");
-  if (backdrop) {
-    backdrop.classList.add("open");
-    backdrop.setAttribute("aria-hidden", "false");
-  }
-}
-
-export function closeAdminDashboard() {
-  const backdrop = document.getElementById("admin-backdrop");
-  if (!backdrop) return;
-  backdrop.classList.remove("open");
-  backdrop.setAttribute("aria-hidden", "true");
 }
 
 function closeSizePrompt() {
@@ -410,29 +432,7 @@ function closeSizePrompt() {
   pendingRowItemId = null;
 }
 
-export function initAdminDashboard() {
-  if (adminInitialized) return;
-  adminInitialized = true;
-
-  const adminBackdrop = document.getElementById("admin-backdrop");
-
-  document.getElementById("close-admin-btn")?.addEventListener("click", closeAdminDashboard);
-  adminBackdrop?.addEventListener("click", (e) => {
-    if (e.target.id === "admin-backdrop") closeAdminDashboard();
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key !== "Escape") return;
-    const sizeModal = document.getElementById("size-prompt-backdrop");
-    if (sizeModal?.classList.contains("open")) {
-      closeSizePrompt();
-      return;
-    }
-    if (adminBackdrop?.classList.contains("open")) {
-      closeAdminDashboard();
-    }
-  });
-
+function wireAdminEvents() {
   document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
@@ -462,16 +462,17 @@ export function initAdminDashboard() {
     if (!file) return;
     const isWide = layoutSelect?.value === "wide";
     const spec = getRequiredDimensions(isWide);
-    const res = await processUploadedImage(file, spec.w, spec.h, file.type === "image/png");
-    pendingNewImageData = res.dataUrl;
-    pendingNewImageDims = { w: res.outW, h: res.outH };
+    const res = await processUploadedImage(file, spec.w, spec.h);
+    pendingNewThumbData = res.thumbUrl;
+    pendingNewFullData = res.fullUrl;
+    pendingNewDims = { w: res.outW, h: res.outH };
 
     const preview = document.getElementById("new-upload-preview");
     const meta = document.getElementById("new-upload-meta");
     const fb = document.getElementById("new-upload-feedback");
-    if (preview) preview.src = res.dataUrl;
+    if (preview) preview.src = res.thumbUrl;
     if (meta) {
-      meta.innerHTML = `<strong>Image Loaded (${res.origW} &times; ${res.origH} px)</strong> &mdash; Optimized to ${res.outW} &times; ${res.outH} px for frosted-glass gallery display.`;
+      meta.innerHTML = `<strong>Image Loaded (${res.origW} &times; ${res.origH} px)</strong> &mdash; WebP thumbnail + ${res.outW} &times; ${res.outH} px full-res ready.`;
     }
     fb?.classList.add("visible");
   });
@@ -482,7 +483,7 @@ export function initAdminDashboard() {
       showToast("Please enter a Project Title.");
       return;
     }
-    if (!pendingNewImageData) {
+    if (!pendingNewFullData) {
       showToast("Please upload an image for the new portfolio item.");
       return;
     }
@@ -500,29 +501,29 @@ export function initAdminDashboard() {
     appState.items.unshift({
       id,
       title,
+      project: title,
       category,
       folder: "custom",
-      image: pendingNewImageData,
-      width: pendingNewImageDims.w,
-      height: pendingNewImageDims.h,
+      thumb: pendingNewThumbData,
+      image: pendingNewFullData,
+      width: pendingNewDims.w,
+      height: pendingNewDims.h,
       aspectRatio: isWide ? "16 / 9" : "4 / 3",
       wide: isWide,
-      featured: isWide,
+      featured: true,
       tags: [category],
       description: desc
     });
 
-    unlockAdminPersistence();
     saveAllToLocal(true);
-    renderFilterTabs();
-    renderGallery();
     renderAdminItemList();
 
     setInputValue("new-item-title", "");
     setInputValue("new-item-desc", "");
     const fileInput = document.getElementById("new-item-image-input");
     if (fileInput) fileInput.value = "";
-    pendingNewImageData = "";
+    pendingNewThumbData = "";
+    pendingNewFullData = "";
     document.getElementById("new-upload-feedback")?.classList.remove("visible");
     document.getElementById("publish-ready-banner")?.classList.remove("visible");
     showToast(`Added "${title}" to portfolio.`);
@@ -531,6 +532,9 @@ export function initAdminDashboard() {
   document.getElementById("cancel-size-prompt-btn")?.addEventListener("click", closeSizePrompt);
   document.getElementById("size-prompt-backdrop")?.addEventListener("click", (e) => {
     if (e.target.id === "size-prompt-backdrop") closeSizePrompt();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeSizePrompt();
   });
 
   document.getElementById("proceed-file-picker-btn")?.addEventListener("click", () => {
@@ -544,16 +548,15 @@ export function initAdminDashboard() {
     if (!item) return;
 
     const spec = getRequiredDimensions(item.wide);
-    const res = await processUploadedImage(file, spec.w, spec.h, file.type === "image/png");
-    item.image = res.dataUrl;
+    const res = await processUploadedImage(file, spec.w, spec.h);
+    item.thumb = res.thumbUrl;
+    item.image = res.fullUrl;
     item.width = res.outW;
     item.height = res.outH;
     e.target.value = "";
     closeSizePrompt();
 
-    unlockAdminPersistence();
     saveAllToLocal(true);
-    renderGallery();
     renderAdminItemList();
     showToast(`Updated image for "${item.title}".`);
   });
@@ -564,8 +567,6 @@ export function initAdminDashboard() {
     appState.siteConfig.colAccentSoft = "#D4A5FF";
     appState.siteConfig.colText = "#FFFFFF";
     populateAdminInputs();
-    applySiteConfig();
-    unlockAdminPersistence();
     saveAllToLocal(true);
     showToast("Reset palette to Pure Black & Vibe Purple.");
   });
@@ -580,13 +581,11 @@ export function initAdminDashboard() {
   });
 
   document.getElementById("gh-save-creds-btn")?.addEventListener("click", () => {
-    unlockAdminPersistence();
     collectGhInputs();
     showGhLog("GitHub credentials saved privately in this browser.", "#a7f3d0");
   });
 
   document.getElementById("gh-test-btn")?.addEventListener("click", async () => {
-    unlockAdminPersistence();
     collectGhInputs();
     if (!appState.ghCreds.owner || !appState.ghCreds.repo || !appState.ghCreds.token) {
       showGhLog(
@@ -611,7 +610,6 @@ export function initAdminDashboard() {
   });
 
   document.getElementById("gh-pull-btn")?.addEventListener("click", async () => {
-    unlockAdminPersistence();
     collectGhInputs();
     if (!appState.ghCreds.owner || !appState.ghCreds.repo || !appState.ghCreds.token) {
       showGhLog("Enter GitHub credentials above first.", "#fcd34d");
@@ -624,8 +622,6 @@ export function initAdminDashboard() {
         showGhLog("No portfolio-data.json found on GitHub yet.", "#fcd34d");
         return;
       }
-      applySiteConfig();
-      refreshScrollChoreography();
       populateAdminInputs();
       renderAdminItemList();
       showGhLog(
@@ -645,24 +641,20 @@ export function initAdminDashboard() {
   });
 
   document.getElementById("save-local-btn")?.addEventListener("click", () => {
-    unlockAdminPersistence();
     collectAdminConfigFromInputs();
     saveAllToLocal(true);
-    applySiteConfig();
-    refreshScrollChoreography();
     const titleEl = document.getElementById("publish-banner-title");
     const subEl = document.getElementById("publish-banner-sub");
     if (titleEl) titleEl.textContent = "Portfolio Saved Locally!";
     if (subEl) {
       subEl.textContent =
-        "Saved in this browser. Click 'Update Website (GitHub)' to publish live, or download portfolio-data.json.";
+        "Saved in this browser. Click 'Preview Public Site' or 'Update Website (GitHub)' to publish live.";
     }
     document.getElementById("publish-ready-banner")?.classList.add("visible");
     showToast("Changes saved locally.");
   });
 
   document.getElementById("gh-update-website-btn")?.addEventListener("click", async () => {
-    unlockAdminPersistence();
     collectGhInputs();
     if (!appState.ghCreds.owner || !appState.ghCreds.repo || !appState.ghCreds.token) {
       document.querySelectorAll(".admin-tab-btn").forEach((b) => b.classList.remove("active"));
@@ -678,8 +670,6 @@ export function initAdminDashboard() {
 
     collectAdminConfigFromInputs();
     saveAllToLocal(true);
-    applySiteConfig();
-    refreshScrollChoreography();
 
     const btn = document.getElementById("gh-update-website-btn");
     const orig = btn.innerHTML;
@@ -690,8 +680,6 @@ export function initAdminDashboard() {
     try {
       const result = await pushPortfolioToGitHub();
       if (result.action === "pulled_newer") {
-        applySiteConfig();
-        refreshScrollChoreography();
         populateAdminInputs();
         renderAdminItemList();
         showGhLog(
@@ -719,4 +707,50 @@ export function initAdminDashboard() {
       btn.innerHTML = orig;
     }
   });
+
+  document.getElementById("download-view-only-btn")?.addEventListener("click", async () => {
+    const btn = document.getElementById("download-view-only-btn");
+    const prog = document.getElementById("export-progress-msg");
+    collectAdminConfigFromInputs();
+    saveAllToLocal(false);
+
+    const orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = "Packing Standalone Website...";
+    if (prog) {
+      prog.classList.add("visible");
+      prog.textContent = `Preparing ${appState.items.length} artworks for single-file export...`;
+    }
+
+    try {
+      const res = await exportSingleFileViewOnlyHtml((done, total) => {
+        if (prog) prog.textContent = `Embedding artwork ${done} / ${total}...`;
+      });
+      const mb = (res.bytes / (1024 * 1024)).toFixed(2);
+      if (prog) {
+        prog.textContent = `✓ Downloaded Neha-Lakhwani-Portfolio-ViewOnly.html (${res.count} works, ${mb} MB, zero Admin UI).`;
+      }
+      showToast("Single-file view-only website downloaded!");
+    } catch (err) {
+      if (prog) prog.textContent = `Export failed: ${err.message}`;
+      showToast(`Export failed: ${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    }
+  });
 }
+
+async function bootstrap() {
+  wireAdminEvents();
+  populateAdminInputs();
+  renderAdminItemList();
+
+  const updated = await fetchInitialRemotePortfolio();
+  if (updated) {
+    populateAdminInputs();
+    renderAdminItemList();
+  }
+}
+
+bootstrap();

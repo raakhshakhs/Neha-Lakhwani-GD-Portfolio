@@ -1,34 +1,47 @@
 export const DEFAULT_SITE_CONFIG = {
   name: "Neha Lakhwani",
   heroTitle: "PORTFOLIO",
-  role: "Graphic Designer & UX Specialist",
-  roles: ["Graphic Designer", "UX Specialist"],
-  nameKicker: "Visual Identity & Product Experience",
-  nameSubline: "Graphic Designer • UX Specialist",
+  role: "Graphic Designer • Website Designer • UX Specialist • Portfolio Artist",
+  roles: [
+    "Graphic Designer",
+    "Website Designer",
+    "UX Specialist",
+    "Portfolio Artist"
+  ],
+  tools: [
+    "Adobe Photoshop",
+    "Adobe Illustrator",
+    "AI Image Generation & Research"
+  ],
+  nameKicker: "Creative Direction & Experience By",
+  nameSubline: "Graphic Designer • Website Designer • UX Specialist • Portfolio Artist",
   stats: [
-    { value: "2.5+", label: "Years Experience" },
-    { value: "80+", label: "Projects Completed" },
-    { value: "100+", label: "Satisfied Clients" }
+    { id: "exp", value: "2.5+", label: "Years Experience" },
+    { id: "projects", value: "80+", label: "Projects Completed" },
+    { id: "clients", value: "100+", label: "Satisfied Clients" }
   ],
-  aboutHeading: "Designing Visual Stories That Convert",
-  aboutSub:
-    "Combining 2.5+ years of visual storytelling, A+ ecommerce brand architecture, and human-centered UX craft across 80+ projects and 100+ satisfied clients.",
-  galleryHeading: "Selected Portfolio Works",
+  aboutHeading: "Crafting Visual Identity & Human-Centered UX",
+  aboutBio:
+    "I’m Neha Lakhwani — a multidisciplinary Graphic Designer, Website Designer, UX Specialist, and Portfolio Artist with 2.5+ years of hands-on experience shaping high-converting brand stories, digital interfaces, and luxury product visuals across 80+ projects and 100+ satisfied clients.",
+  galleryHeading: "Curated Creative Works",
   gallerySub:
-    "Filter by discipline or tap any creative piece to inspect in high-resolution lightbox view.",
+    "Explore categorized graphic designs, A+ brand storytelling, packaging, luxury creatives, and UX visuals. Tap any artwork for high-resolution inspection.",
   categories: [
-    "A+ Brand Stories & Lifestyle",
-    "Packaging & Food Creatives",
-    "Jewelry & Luxury Visuals",
-    "Fashion & Accessories",
-    "Beauty & Skincare"
+    "Food & Beverages",
+    "Home & Lifestyle",
+    "Jewelry & Luxury",
+    "Clothing & Apparel",
+    "Beauty & Skincare",
+    "Kids & Toys"
   ],
-  contactHeading: "Let’s Design Something Memorable Together",
+  showreelUrl: "./assets/video/showreel.mp4",
+  contactHeading: "Let’s Craft Something Unforgettable",
   contactDesc:
-    "Available for graphic design, A+ brand store visuals, and UX consulting. Reach out directly via email or explore the complete raw archive on Google Drive.",
+    "Available for graphic design, website & UX architecture, A+ brand storytelling, and AI-assisted creative direction.",
   email: "lakhwanin0016@gmail.com",
+  phone: "+91 92578 28990",
   driveUrl: "https://drive.google.com/drive/folders/1ZjzlmJvPHI_vThdVjJMUcacnDQbAZOPe",
-  footerText: "© 2026 Neha Lakhwani — Graphic Designer & UX Specialist",
+  footerText: "© 2026 Neha Lakhwani — Graphic Designer, Website Designer & UX Specialist",
   ghOwner: "raakhshakhs",
   ghRepo: "Neha-Lakhwani-GD-Portfolio",
   ghBranch: "main",
@@ -36,15 +49,15 @@ export const DEFAULT_SITE_CONFIG = {
   colAccent: "#AC58E9",
   colAccentSoft: "#D4A5FF",
   colText: "#FFFFFF",
-  displayFont: "'Syne', 'Space Grotesk', system-ui, sans-serif",
-  bodyFont: "'Plus Jakarta Sans', 'Inter', system-ui, sans-serif",
+  displayFont: "'Syne', 'Plus Jakarta Sans', system-ui, sans-serif",
+  bodyFont: "'Plus Jakarta Sans', system-ui, sans-serif",
   fxScroll: true
 };
 
-const ITEMS_KEY = "neha_portfolio_items_v1";
-const CFG_KEY = "neha_portfolio_cfg_v1";
-const GH_CFG_KEY = "neha_portfolio_gh_creds_v1";
-const META_KEY = "neha_portfolio_sync_meta_v1";
+const ITEMS_KEY = "neha_portfolio_items_v2";
+const CFG_KEY = "neha_portfolio_cfg_v2";
+const GH_CFG_KEY = "neha_portfolio_gh_creds_v2";
+const META_KEY = "neha_portfolio_sync_meta_v2";
 
 export function safeGet(key) {
   try {
@@ -58,24 +71,13 @@ export function safeSet(key, value) {
   try {
     if (window.localStorage) window.localStorage.setItem(key, value);
   } catch {
-    // Ignore storage quota or private-mode errors cleanly
+    // Ignore storage quota or private-mode errors
   }
 }
 
-const params = new URLSearchParams(window.location.search || "");
-export const hasAdminParam =
-  params.has("admin") ||
-  (window.location.hash || "").toLowerCase().includes("admin") ||
-  window.location.pathname.endsWith("/admin.html");
-export const isHttpHosted =
-  window.location.protocol === "http:" || window.location.protocol === "https:";
-export const isEffectiveViewOnly = isHttpHosted && !hasAdminParam;
-
-let adminUnlocked = !isEffectiveViewOnly;
-
-export function unlockAdminPersistence() {
-  adminUnlocked = true;
-}
+export const isAdminStudio =
+  window.location.pathname.endsWith("/admin.html") ||
+  Boolean(document.getElementById("admin-studio"));
 
 function cloneDefaultConfig() {
   return JSON.parse(JSON.stringify(DEFAULT_SITE_CONFIG));
@@ -83,19 +85,15 @@ function cloneDefaultConfig() {
 
 function mergeConfig(base, incoming) {
   const merged = { ...base, ...(incoming || {}) };
-  if (Array.isArray(incoming?.roles) && incoming.roles.length >= 2) {
+  if (Array.isArray(incoming?.roles) && incoming.roles.length) {
     merged.roles = [...incoming.roles];
-  } else if (incoming?.role1 || incoming?.role2) {
-    merged.roles = [incoming.role1 || base.roles[0], incoming.role2 || base.roles[1]];
-  } else if (incoming?.role && !incoming?.roles) {
-    const parts = String(incoming.role)
-      .split(/&|•|\|/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (parts.length >= 2) merged.roles = [parts[0], parts[1]];
+  }
+  if (Array.isArray(incoming?.tools) && incoming.tools.length) {
+    merged.tools = [...incoming.tools];
   }
   if (Array.isArray(incoming?.stats) && incoming.stats.length >= 3) {
     merged.stats = incoming.stats.map((s, idx) => ({
+      id: s?.id ?? base.stats[idx].id,
       value: s?.value ?? base.stats[idx].value,
       label: s?.label ?? base.stats[idx].label
     }));
@@ -103,12 +101,30 @@ function mergeConfig(base, incoming) {
   if (Array.isArray(incoming?.categories) && incoming.categories.length) {
     merged.categories = [...incoming.categories];
   }
+  if (incoming?.aboutSub && !incoming?.aboutBio) {
+    merged.aboutBio = incoming.aboutSub;
+  }
   return merged;
 }
 
+function loadSyncMeta() {
+  const raw = safeGet(META_KEY);
+  if (raw) {
+    try {
+      return { loadedRemoteUpdatedAt: "", hasUnsavedChanges: false, ...JSON.parse(raw) };
+    } catch {
+      return { loadedRemoteUpdatedAt: "", hasUnsavedChanges: false };
+    }
+  }
+  return { loadedRemoteUpdatedAt: "", hasUnsavedChanges: false };
+}
+
+const initialMeta = loadSyncMeta();
+const shouldReadLocalOnLoad = isAdminStudio || initialMeta.hasUnsavedChanges;
+
 function loadInitialConfig() {
   const defaults = cloneDefaultConfig();
-  if (isEffectiveViewOnly) return defaults;
+  if (!shouldReadLocalOnLoad) return defaults;
   const raw = safeGet(CFG_KEY);
   if (raw) {
     try {
@@ -121,7 +137,7 @@ function loadInitialConfig() {
 }
 
 function loadInitialItems() {
-  if (isEffectiveViewOnly) return [];
+  if (!shouldReadLocalOnLoad) return [];
   const raw = safeGet(ITEMS_KEY);
   if (raw) {
     try {
@@ -158,23 +174,11 @@ function loadGhCreds() {
   return defaults;
 }
 
-function loadSyncMeta() {
-  const raw = safeGet(META_KEY);
-  if (raw) {
-    try {
-      return { loadedRemoteUpdatedAt: "", hasUnsavedChanges: false, ...JSON.parse(raw) };
-    } catch {
-      return { loadedRemoteUpdatedAt: "", hasUnsavedChanges: false };
-    }
-  }
-  return { loadedRemoteUpdatedAt: "", hasUnsavedChanges: false };
-}
-
 export const appState = {
   siteConfig: loadInitialConfig(),
   items: loadInitialItems(),
   ghCreds: loadGhCreds(),
-  syncMeta: loadSyncMeta(),
+  syncMeta: initialMeta,
   activeFilter: "all",
   searchQuery: "",
   visibleLimit: 24,
@@ -185,19 +189,31 @@ export function getEffectiveCategories() {
   const configured = Array.isArray(appState.siteConfig.categories)
     ? appState.siteConfig.categories.map((c) => String(c || "").trim()).filter(Boolean)
     : [];
-  const seen = new Set(configured);
+  const itemCats = [];
+  const seenItems = new Set();
   for (const item of appState.items) {
     const cat = String(item?.category || "").trim();
-    if (cat && !seen.has(cat)) {
-      seen.add(cat);
-      configured.push(cat);
+    if (cat && !seenItems.has(cat)) {
+      seenItems.add(cat);
+      itemCats.push(cat);
     }
   }
-  return configured;
+  if (!appState.items.length) return configured;
+
+  // Keep configured categories that actually exist in items, plus any extra item categories
+  const ordered = configured.filter((c) => seenItems.has(c));
+  const seenOrdered = new Set(ordered);
+  for (const c of itemCats) {
+    if (!seenOrdered.has(c)) {
+      seenOrdered.add(c);
+      ordered.push(c);
+    }
+  }
+  return ordered.length ? ordered : configured;
 }
 
 export function saveAllToLocal(markDirty = true) {
-  if (!adminUnlocked) return;
+  if (!isAdminStudio) return;
   safeSet(ITEMS_KEY, JSON.stringify(appState.items));
   safeSet(CFG_KEY, JSON.stringify(appState.siteConfig));
   if (markDirty) {
@@ -207,18 +223,18 @@ export function saveAllToLocal(markDirty = true) {
 }
 
 export function saveGhCreds() {
-  if (!adminUnlocked) return;
+  if (!isAdminStudio) return;
   safeSet(GH_CFG_KEY, JSON.stringify(appState.ghCreds));
 }
 
 export function saveSyncMeta() {
-  if (!adminUnlocked) return;
+  if (!isAdminStudio) return;
   safeSet(META_KEY, JSON.stringify(appState.syncMeta));
 }
 
 export function applyRemotePayload(remoteData, forceOverride = false) {
   if (!remoteData || typeof remoteData !== "object") return false;
-  if (!forceOverride && !isEffectiveViewOnly && appState.syncMeta.hasUnsavedChanges && appState.items.length > 0) {
+  if (!forceOverride && appState.syncMeta.hasUnsavedChanges && appState.items.length > 0) {
     return false;
   }
 
@@ -249,7 +265,7 @@ export function applyRemotePayload(remoteData, forceOverride = false) {
   appState.syncMeta.hasUnsavedChanges = false;
   appState.remoteLoaded = true;
 
-  if (adminUnlocked) {
+  if (isAdminStudio) {
     saveAllToLocal(false);
     saveSyncMeta();
   }
@@ -267,13 +283,9 @@ export async function fetchInitialRemotePortfolio() {
   }
 }
 
-export function showToast(msg) {
-  const el = document.getElementById("toast-msg");
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add("visible");
-  clearTimeout(el._toastTimer);
-  el._toastTimer = setTimeout(() => el.classList.remove("visible"), 2600);
+export function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val ?? "";
 }
 
 export function escapeHtml(str) {
@@ -284,4 +296,97 @@ export function escapeHtml(str) {
     '"': "&quot;",
     "'": "&#39;"
   }[m]));
+}
+
+export function formatNameWithItalicLast(name) {
+  const clean = String(name || "Neha Lakhwani").trim();
+  const parts = clean.split(/\s+/);
+  if (parts.length < 2) return escapeHtml(clean);
+  const last = parts.pop();
+  return `${escapeHtml(parts.join(" "))} <em>${escapeHtml(last)}</em>`;
+}
+
+export function applyThemeAndCommonConfig() {
+  const cfg = appState.siteConfig;
+  const r = document.documentElement.style;
+
+  r.setProperty("--bg-black", cfg.colBg || "#000000");
+  r.setProperty("--accent-purple", cfg.colAccent || "#AC58E9");
+  r.setProperty("--accent-lavender", cfg.colAccentSoft || "#D4A5FF");
+  r.setProperty("--text-white", cfg.colText || "#FFFFFF");
+  r.setProperty("--font-display", cfg.displayFont || DEFAULT_SITE_CONFIG.displayFont);
+  r.setProperty("--font-sans", cfg.bodyFont || DEFAULT_SITE_CONFIG.bodyFont);
+
+  document.body.classList.toggle("no-scroll-anim", !cfg.fxScroll);
+
+  setText("el-nav-brand", cfg.name || DEFAULT_SITE_CONFIG.name);
+  setText("el-footer-text", cfg.footerText || DEFAULT_SITE_CONFIG.footerText);
+
+  if (cfg.contactHeading && cfg.contactHeading !== DEFAULT_SITE_CONFIG.contactHeading) {
+    setText("el-contact-heading", cfg.contactHeading);
+  }
+  if (cfg.contactDesc && cfg.contactDesc !== DEFAULT_SITE_CONFIG.contactDesc) {
+    setText("el-contact-desc", cfg.contactDesc);
+  }
+
+  const email = cfg.email || DEFAULT_SITE_CONFIG.email;
+  const emailLink = document.getElementById("contact-email-link");
+  if (emailLink) emailLink.href = `mailto:${email}`;
+  setText("el-contact-email-text", email);
+
+  const phone = cfg.phone || DEFAULT_SITE_CONFIG.phone;
+  const phoneDigits = phone.replace(/[^+\d]/g, "");
+  const phoneLink = document.getElementById("contact-phone-link");
+  if (phoneLink) phoneLink.href = `tel:${phoneDigits}`;
+  setText("el-contact-phone-text", phone);
+
+  const driveLink = document.getElementById("contact-drive-link");
+  if (driveLink && cfg.driveUrl) driveLink.href = cfg.driveUrl;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const tmp = document.createElement("textarea");
+  tmp.value = text;
+  tmp.setAttribute("readonly", "");
+  tmp.style.position = "fixed";
+  tmp.style.opacity = "0";
+  document.body.appendChild(tmp);
+  tmp.select();
+  document.execCommand("copy");
+  document.body.removeChild(tmp);
+}
+
+export function wireContactCopyButtons() {
+  document.getElementById("copy-email-btn")?.addEventListener("click", async () => {
+    const email = appState.siteConfig.email || DEFAULT_SITE_CONFIG.email;
+    try {
+      await copyText(email);
+      showToast(`Copied ${email}`);
+    } catch {
+      showToast(`Email: ${email}`);
+    }
+  });
+
+  document.getElementById("copy-phone-btn")?.addEventListener("click", async () => {
+    const phone = appState.siteConfig.phone || DEFAULT_SITE_CONFIG.phone;
+    try {
+      await copyText(phone);
+      showToast(`Copied ${phone}`);
+    } catch {
+      showToast(`Phone: ${phone}`);
+    }
+  });
+}
+
+export function showToast(msg) {
+  const el = document.getElementById("toast-msg");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("visible");
+  clearTimeout(el._toastTimer);
+  el._toastTimer = setTimeout(() => el.classList.remove("visible"), 2600);
 }

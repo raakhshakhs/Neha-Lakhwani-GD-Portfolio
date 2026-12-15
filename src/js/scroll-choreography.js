@@ -1,21 +1,28 @@
 import { appState } from "./state.js";
+import { createSmoothScrollEngine } from "./smooth-scroll.js";
 
 /* ============================================================================
-   SCROLL-ONLY CHOREOGRAPHY ENGINE
-   - Zero continuous idle requestAnimationFrame loop!
-   - Schedules at most ONE frame inside passive `scroll` and `resize` listeners.
-   - Smoothly translates "Neha Lakhwani" upward to exact viewport center and
-     scales it big while fading the intro group as the user scrolls.
+   MULTI-ACT SCROLL CHOREOGRAPHY + VERTICAL-TO-HORIZONTAL GLIDE
+   - Drives `:root` CSS vars strictly inside smooth scroll frames (zero idle CPU).
+   - Act 1 (#act-intro): PORTFOLIO + stats rise & dissolve upward (0..0.30).
+   - Act 2 (#act-craft): Designer mastery panel rises & dissolves (0.24..0.64).
+   - Act 3 (#act-signature): Delayed Neha Lakhwani signature reveal (0.58..0.92).
+   - Act 4 (#horizontal-stage): Translates #horizontal-track sideways (--h-track-x)
+     while vertical scrolling pins #horizontal-sticky, then releases smoothly.
    ============================================================================ */
 
-let rafPending = false;
-let targetOffsetY = 0;
-let targetScale = 1.72;
-let stageTop = 0;
-let stageTravel = 1;
+let metrics = {
+  heroTop: 0,
+  heroTravel: 1,
+  hTop: 0,
+  hTravel: 1,
+  maxShift: 0
+};
 
-function clamp(val, min, max) {
-  return Math.min(max, Math.max(min, val));
+let scrollEngine = null;
+
+function clamp(v, min, max) {
+  return Math.min(max, Math.max(min, v));
 }
 
 function easeOutCubic(t) {
@@ -26,113 +33,113 @@ function easeInOutCubic(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-export function measureScrollMetrics() {
-  const rootStyle = document.documentElement.style;
-  const stageEl = document.getElementById("hero-stage");
-  const stickyEl = document.getElementById("hero-sticky");
-  const nameEl = document.getElementById("hero-name-lockup");
+export function measureChoreographyMetrics() {
+  const heroStage = document.getElementById("hero-stage");
+  const heroSticky = document.getElementById("hero-sticky");
+  const hStage = document.getElementById("horizontal-stage");
+  const hSticky = document.getElementById("horizontal-sticky");
+  const hTrack = document.getElementById("horizontal-track");
 
-  if (!stageEl || !stickyEl || !nameEl) return;
+  if (heroStage && heroSticky) {
+    const stageRect = heroStage.getBoundingClientRect();
+    const stickyRect = heroSticky.getBoundingClientRect();
+    metrics.heroTop = stageRect.top + window.scrollY;
+    metrics.heroTravel = Math.max(1, stageRect.height - stickyRect.height);
+  }
 
-  const computedTargetScale = parseFloat(
-    getComputedStyle(nameEl).getPropertyValue("--name-target-scale")
-  );
-  targetScale = Number.isFinite(computedTargetScale) && computedTargetScale > 1
-    ? computedTargetScale
-    : 1.72;
-
-  // Temporarily reset transform variables to measure true resting center
-  const prevY = rootStyle.getPropertyValue("--name-y");
-  const prevScale = rootStyle.getPropertyValue("--name-scale");
-  rootStyle.setProperty("--name-y", "0px");
-  rootStyle.setProperty("--name-scale", "1");
-
-  const stickyRect = stickyEl.getBoundingClientRect();
-  const nameRect = nameEl.getBoundingClientRect();
-  const stageRect = stageEl.getBoundingClientRect();
-
-  const stickyCenterY = stickyRect.top + stickyRect.height / 2;
-  const nameRestCenterY = nameRect.top + nameRect.height / 2;
-
-  targetOffsetY = stickyCenterY - nameRestCenterY;
-  stageTop = stageRect.top + window.scrollY;
-  stageTravel = Math.max(1, stageRect.height - stickyRect.height);
-
-  if (prevY) rootStyle.setProperty("--name-y", prevY);
-  if (prevScale) rootStyle.setProperty("--name-scale", prevScale);
+  if (hStage && hSticky && hTrack && hTrack.parentElement) {
+    const hStageRect = hStage.getBoundingClientRect();
+    const hStickyRect = hSticky.getBoundingClientRect();
+    metrics.hTop = hStageRect.top + window.scrollY;
+    metrics.hTravel = Math.max(1, hStageRect.height - hStickyRect.height);
+    metrics.maxShift = Math.max(0, hTrack.scrollWidth - hTrack.parentElement.clientWidth);
+  }
 }
 
-export function updateScrollVars() {
-  const rootStyle = document.documentElement.style;
-  const maxDocScroll = Math.max(
-    1,
-    document.documentElement.scrollHeight - window.innerHeight
-  );
-  const scrollProgress = clamp(window.scrollY / maxDocScroll, 0, 1);
-  rootStyle.setProperty("--scroll-progress", scrollProgress.toFixed(4));
+function renderChoreographyAtScroll(scrollY) {
+  const root = document.documentElement.style;
+  const maxDocScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const scrollProgress = clamp(scrollY / maxDocScroll, 0, 1);
+  root.setProperty("--scroll-progress", scrollProgress.toFixed(4));
 
   const prefersReduced =
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (!appState.siteConfig.fxScroll || prefersReduced) {
-    rootStyle.setProperty("--stage-progress", "0");
-    rootStyle.setProperty("--hero-fade", "1");
-    rootStyle.setProperty("--name-y", "0px");
-    rootStyle.setProperty("--name-scale", "1");
-    rootStyle.setProperty("--name-glow", "0.35");
+    root.setProperty("--stage-progress", "0");
+    root.setProperty("--act1-opacity", "1");
+    root.setProperty("--act1-y", "0px");
+    root.setProperty("--act2-opacity", "0");
+    root.setProperty("--act2-y", "0px");
+    root.setProperty("--act2-scale", "1");
+    root.setProperty("--act3-opacity", "0");
+    root.setProperty("--act3-y", "0px");
+    root.setProperty("--act3-scale", "1");
+    root.setProperty("--act3-glow", "0");
+    root.setProperty("--h-progress", "0");
+    root.setProperty("--h-track-x", "0px");
     return;
   }
 
-  const stageProgress = clamp((window.scrollY - stageTop) / stageTravel, 0, 1);
+  const stageProgress = clamp((scrollY - metrics.heroTop) / metrics.heroTravel, 0, 1);
+  root.setProperty("--stage-progress", stageProgress.toFixed(4));
 
-  // Fade out PORTFOLIO + roles + stats over early stage scroll (0..0.44)
-  const fadeT = clamp(stageProgress / 0.44, 0, 1);
-  const heroFade = 1 - easeOutCubic(fadeT);
+  // Act 1: PORTFOLIO + stats dissolve upward (0.00 -> 0.30)
+  const t1 = clamp(stageProgress / 0.3, 0, 1);
+  const act1Opacity = 1 - easeOutCubic(t1);
+  const act1Y = -48 * easeInOutCubic(t1);
+  root.setProperty("--act1-opacity", act1Opacity.toFixed(4));
+  root.setProperty("--act1-y", `${act1Y.toFixed(2)}px`);
 
-  // Move Neha Lakhwani upward to exact viewport center and scale up (0.04..0.58)
-  const moveT = clamp((stageProgress - 0.04) / 0.54, 0, 1);
-  const easedMove = easeInOutCubic(moveT);
-  const nameY = targetOffsetY * easedMove;
-  const nameScale = 1 + (targetScale - 1) * easedMove;
+  // Act 2: Craft & Mastery panel rises in (0.24 -> 0.38), holds, dissolves (0.50 -> 0.64)
+  const in2 = clamp((stageProgress - 0.24) / 0.14, 0, 1);
+  const out2 = clamp((stageProgress - 0.5) / 0.14, 0, 1);
+  const eIn2 = easeOutCubic(in2);
+  const eOut2 = easeOutCubic(out2);
+  const act2Opacity = eIn2 * (1 - eOut2);
+  const act2Y = 48 * (1 - eIn2) - 42 * easeInOutCubic(out2);
+  const act2Scale = 0.96 + 0.04 * eIn2 - 0.02 * eOut2;
+  root.setProperty("--act2-opacity", act2Opacity.toFixed(4));
+  root.setProperty("--act2-y", `${act2Y.toFixed(2)}px`);
+  root.setProperty("--act2-scale", act2Scale.toFixed(4));
 
-  // Activate lavender aura & subline as name approaches center
-  const glowT = clamp((stageProgress - 0.18) / 0.44, 0, 1);
-  const nameGlow = easeOutCubic(glowT);
+  // Act 3: Delayed creative Neha Lakhwani signature reveal (0.58 -> 0.92)
+  const t3 = clamp((stageProgress - 0.58) / 0.28, 0, 1);
+  const e3 = easeOutCubic(t3);
+  const glow3 = easeOutCubic(clamp((stageProgress - 0.66) / 0.28, 0, 1));
+  const act3Y = 44 * (1 - e3);
+  const act3Scale = 0.9 + 0.1 * e3;
+  root.setProperty("--act3-opacity", e3.toFixed(4));
+  root.setProperty("--act3-y", `${act3Y.toFixed(2)}px`);
+  root.setProperty("--act3-scale", act3Scale.toFixed(4));
+  root.setProperty("--act3-glow", glow3.toFixed(4));
 
-  rootStyle.setProperty("--stage-progress", stageProgress.toFixed(4));
-  rootStyle.setProperty("--hero-fade", heroFade.toFixed(4));
-  rootStyle.setProperty("--name-y", `${nameY.toFixed(2)}px`);
-  rootStyle.setProperty("--name-scale", nameScale.toFixed(4));
-  rootStyle.setProperty("--name-glow", nameGlow.toFixed(4));
-}
-
-function scheduleScrollFrame() {
-  if (rafPending) return;
-  rafPending = true;
-  requestAnimationFrame(() => {
-    rafPending = false;
-    updateScrollVars();
-  });
-}
-
-function handleResize() {
-  if (rafPending) return;
-  rafPending = true;
-  requestAnimationFrame(() => {
-    rafPending = false;
-    measureScrollMetrics();
-    updateScrollVars();
-  });
+  // Act 4: Vertical-to-Horizontal glide
+  const hProgress = clamp((scrollY - metrics.hTop) / metrics.hTravel, 0, 1);
+  const trackX = -(hProgress * metrics.maxShift);
+  root.setProperty("--h-progress", hProgress.toFixed(4));
+  root.setProperty("--h-track-x", `${trackX.toFixed(1)}px`);
 }
 
 export function refreshScrollChoreography() {
-  measureScrollMetrics();
-  updateScrollVars();
+  measureChoreographyMetrics();
+  if (scrollEngine) {
+    scrollEngine.snapNow();
+  } else {
+    renderChoreographyAtScroll(window.scrollY);
+  }
 }
 
 export function initScrollChoreography() {
-  window.addEventListener("scroll", scheduleScrollFrame, { passive: true });
-  window.addEventListener("resize", handleResize, { passive: true });
-  measureScrollMetrics();
-  updateScrollVars();
+  measureChoreographyMetrics();
+  scrollEngine = createSmoothScrollEngine(renderChoreographyAtScroll);
+  window.addEventListener(
+    "resize",
+    () => {
+      measureChoreographyMetrics();
+      scrollEngine.snapNow();
+    },
+    { passive: true }
+  );
+  scrollEngine.snapNow();
 }

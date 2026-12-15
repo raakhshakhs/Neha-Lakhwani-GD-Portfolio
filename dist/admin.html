@@ -2,21 +2,286 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=./?admin=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <title>Neha Lakhwani — Portfolio Admin</title>
+  <title>Neha Lakhwani — Standalone Portfolio Admin Studio</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23AC58E9'/%3E%3Cstop offset='100%25' stop-color='%23D4A5FF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='%23000000'/%3E%3Crect x='2' y='2' width='60' height='60' rx='16' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-weight='800' font-size='26'%3ENL%3C/text%3E%3C/svg%3E" />
-  <script>window.location.replace("./?admin=1");</script>
-  <script async type="module" crossorigin src="./assets/js/admin-CYDQ8Gdd.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/js/scroll-engine-C1S6gPzb.js">
-  <link rel="modulepreload" crossorigin href="./assets/js/github-sync-DhcgAyGu.js">
-  <link rel="stylesheet" crossorigin href="./assets/css/admin-DZtudHIl.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,500;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/js/admin-CToT0ehY.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/js/base-DTH6SMhU.js">
+  <link rel="modulepreload" crossorigin href="./assets/js/shared-core-BlaHgZFY.js">
+  <link rel="modulepreload" crossorigin href="./assets/js/github-sync-Br25ue2x.js">
+  <link rel="modulepreload" crossorigin href="./assets/js/exporter-ekZelroO.js">
+  <link rel="stylesheet" crossorigin href="./assets/css/base-CYfZUVoq.css">
+  <link rel="stylesheet" crossorigin href="./assets/css/admin-BTKyPKxO.css">
 </head>
-<body style="margin:0;background:#000000;color:#ffffff;font-family:system-ui,-apple-system,sans-serif;display:grid;place-items:center;min-height:100dvh;padding:24px;text-align:center;">
-  <div style="padding:28px 32px;border-radius:20px;background:rgba(172,88,233,0.1);border:1px solid rgba(172,88,233,0.45);backdrop-filter:blur(18px);max-width:420px;">
-    <p style="margin:0 0 12px;font-size:16px;font-weight:600;">Opening Neha Lakhwani Portfolio Admin...</p>
-    <a href="./?admin=1" style="color:#D4A5FF;font-weight:600;text-decoration:underline;">Click here if not redirected</a>
+<body>
+  <main class="admin-studio-main" id="admin-studio">
+    <div class="admin-panel" id="admin-panel">
+      <div class="admin-header">
+        <div>
+          <span class="admin-badge">&#9881; Standalone Admin Studio</span>
+          <h1>Neha Lakhwani &mdash; Portfolio Manager &amp; Exporter</h1>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="./index.html" class="btn-glass btn-sm">Preview Public Site &#8599;</a>
+        </div>
+      </div>
+
+      <!-- PROMINENT SINGLE-FILE VIEW-ONLY EXPORTER -->
+      <div class="exporter-card">
+        <div>
+          <strong style="font-size:15.5px;display:block;margin-bottom:3px;">Client-Ready Single-File Website Export</strong>
+          <span style="font-size:12.5px;color:var(--text-secondary);">
+            Generates one standalone <code>.html</code> file with embedded WebP thumbnails, full portfolio &amp; cinema views, and <strong>zero Admin UI or credentials</strong>.
+          </span>
+        </div>
+        <button type="button" class="btn-primary btn-sm" id="download-view-only-btn">
+          &#11015; Download Single-File View-Only Website (.html)
+        </button>
+        <div class="exporter-progress" id="export-progress-msg"></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab-btn active" data-tab="tab-items">1. Portfolio &amp; Images</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-profile">2. Profile, Stats &amp; Contact</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-theme">3. Theme, Fonts &amp; Motion</button>
+        <button type="button" class="admin-tab-btn" data-tab="tab-github">4. GitHub Auto-Update</button>
+      </div>
+
+      <!-- TAB 1: PORTFOLIO ITEMS & IMAGES -->
+      <div class="admin-tab-pane active" id="tab-items">
+        <div class="admin-section">
+          <h4>
+            <span>+ Add New Portfolio Item</span>
+            <span class="size-spec-pill" id="new-card-size-badge">Recommended: 1200 &times; 900 px (4:3)</span>
+          </h4>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="new-item-title">Project Title *</label>
+              <input type="text" id="new-item-title" placeholder="e.g., Artisanal Coffee A+ Visuals" />
+            </div>
+            <div class="field-group">
+              <label for="new-item-category">Category</label>
+              <select id="new-item-category"></select>
+            </div>
+            <div class="field-group">
+              <label for="new-item-layout">Card Layout Format</label>
+              <select id="new-item-layout">
+                <option value="standard">Standard Card (4:3)</option>
+                <option value="wide">Featured Wide Card (16:9 Span 2)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="new-item-desc">Short Description</label>
+              <input type="text" id="new-item-desc" placeholder="e.g., Packaging showcase and A+ storytelling module" />
+            </div>
+            <div class="field-group full">
+              <label>Artwork / Design Image</label>
+              <div class="upload-zone">
+                <div>
+                  <strong style="font-size:13px;display:block;">Upload Portfolio Image</strong>
+                  <span style="font-size:12px;color:var(--text-secondary);">Formats: JPG, PNG, WebP &bull; </span>
+                  <span id="new-upload-req-text" style="font-size:12px;color:var(--accent-lavender);font-weight:600;">Auto-optimized for web display</span>
+                </div>
+                <div>
+                  <button type="button" class="btn-glass btn-sm" id="new-upload-trigger-btn">&#8679; Upload Image</button>
+                  <input type="file" id="new-item-image-input" accept="image/*" hidden />
+                </div>
+              </div>
+              <div class="upload-feedback" id="new-upload-feedback">
+                <img id="new-upload-preview" alt="Uploaded preview" />
+                <div id="new-upload-meta"></div>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+            <button type="button" class="btn-primary btn-sm" id="add-item-btn">+ Add Item to Portfolio</button>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h4>
+            <span>Manage Portfolio Items (<span id="admin-item-count">0</span>)</span>
+            <input type="search" class="admin-list-filter" id="admin-item-filter" placeholder="Filter by title or category..." />
+          </h4>
+          <div id="admin-item-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROFILE, STATS, TOOLS & CONTACT -->
+      <div class="admin-tab-pane" id="tab-profile">
+        <div class="admin-section">
+          <h4>Identity, Hero &amp; Roles</h4>
+          <div class="form-grid">
+            <div class="field-group"><label for="cfg-name">Designer Name</label><input type="text" id="cfg-name" /></div>
+            <div class="field-group"><label for="cfg-hero-title">Big Intro Display Word</label><input type="text" id="cfg-hero-title" /></div>
+            <div class="field-group full"><label for="cfg-roles">Roles (comma-separated)</label><input type="text" id="cfg-roles" placeholder="Graphic Designer, Website Designer, UX Specialist, Portfolio Artist" /></div>
+            <div class="field-group full"><label for="cfg-tools">Tools &amp; Mastery (comma-separated)</label><input type="text" id="cfg-tools" placeholder="Adobe Photoshop, Adobe Illustrator, AI Image Generation &amp; Research" /></div>
+            <div class="field-group"><label for="cfg-name-kicker">Signature Eyebrow</label><input type="text" id="cfg-name-kicker" /></div>
+            <div class="field-group"><label for="cfg-name-subline">Signature Subline</label><input type="text" id="cfg-name-subline" /></div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h4>Stats Badges</h4>
+          <div class="form-grid">
+            <div class="field-group"><label for="cfg-stat-exp-val">Stat 1 Value</label><input type="text" id="cfg-stat-exp-val" /></div>
+            <div class="field-group"><label for="cfg-stat-exp-label">Stat 1 Label</label><input type="text" id="cfg-stat-exp-label" /></div>
+            <div class="field-group"><label for="cfg-stat-proj-val">Stat 2 Value</label><input type="text" id="cfg-stat-proj-val" /></div>
+            <div class="field-group"><label for="cfg-stat-proj-label">Stat 2 Label</label><input type="text" id="cfg-stat-proj-label" /></div>
+            <div class="field-group"><label for="cfg-stat-clients-val">Stat 3 Value</label><input type="text" id="cfg-stat-clients-val" /></div>
+            <div class="field-group"><label for="cfg-stat-clients-label">Stat 3 Label</label><input type="text" id="cfg-stat-clients-label" /></div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h4>About, Categories &amp; Showreel</h4>
+          <div class="form-grid">
+            <div class="field-group"><label for="cfg-about-heading">About Heading</label><input type="text" id="cfg-about-heading" /></div>
+            <div class="field-group"><label for="cfg-gallery-heading">Work Gallery Heading</label><input type="text" id="cfg-gallery-heading" /></div>
+            <div class="field-group full"><label for="cfg-about-bio">About Bio Paragraph</label><textarea rows="3" id="cfg-about-bio"></textarea></div>
+            <div class="field-group full"><label for="cfg-gallery-sub">Work Gallery Subtitle</label><input type="text" id="cfg-gallery-sub" /></div>
+            <div class="field-group full"><label for="cfg-categories">Categories (comma-separated)</label><input type="text" id="cfg-categories" /></div>
+            <div class="field-group full"><label for="cfg-showreel-url">Showreel Video Path</label><input type="text" id="cfg-showreel-url" /></div>
+          </div>
+        </div>
+
+        <div class="admin-section">
+          <h4>Contact Details &amp; Footer</h4>
+          <div class="form-grid">
+            <div class="field-group full"><label for="cfg-contact-heading">Contact Heading</label><input type="text" id="cfg-contact-heading" /></div>
+            <div class="field-group full"><label for="cfg-contact-desc">Contact Description</label><textarea rows="2" id="cfg-contact-desc"></textarea></div>
+            <div class="field-group"><label for="cfg-email">Email Address</label><input type="email" id="cfg-email" /></div>
+            <div class="field-group"><label for="cfg-phone">Phone Number</label><input type="tel" id="cfg-phone" /></div>
+            <div class="field-group full"><label for="cfg-drive-url">Google Drive Archive URL</label><input type="url" id="cfg-drive-url" /></div>
+            <div class="field-group full"><label for="cfg-footer-text">Footer Text</label><input type="text" id="cfg-footer-text" /></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: THEME, FONTS & MOTION -->
+      <div class="admin-tab-pane" id="tab-theme">
+        <div class="admin-section">
+          <h4>
+            <span>Palette &amp; Typography</span>
+            <button type="button" class="mini-btn" id="reset-theme-colors-btn">Reset to Black / Vibe Purple</button>
+          </h4>
+          <div class="form-grid">
+            <div class="field-group"><label for="cfg-col-bg">Background Black</label><input type="color" id="cfg-col-bg" /></div>
+            <div class="field-group"><label for="cfg-col-accent">Vibe Purple Accent</label><input type="color" id="cfg-col-accent" /></div>
+            <div class="field-group"><label for="cfg-col-accent-soft">Soft Lavender Highlight</label><input type="color" id="cfg-col-accent-soft" /></div>
+            <div class="field-group"><label for="cfg-col-text">Primary White</label><input type="color" id="cfg-col-text" /></div>
+            <div class="field-group">
+              <label for="cfg-display-font">Display Font</label>
+              <select id="cfg-display-font">
+                <option value="'Syne', 'Plus Jakarta Sans', system-ui, sans-serif">Syne — Sculptural Art Director</option>
+                <option value="'Bodoni Moda', 'Cormorant Garamond', Georgia, serif">Bodoni Moda — Luxury Editorial</option>
+                <option value="'Plus Jakarta Sans', system-ui, sans-serif">Plus Jakarta Sans</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="cfg-body-font">Body Font</label>
+              <select id="cfg-body-font">
+                <option value="'Plus Jakarta Sans', system-ui, sans-serif">Plus Jakarta Sans</option>
+                <option value="'Cormorant Garamond', Georgia, serif">Cormorant Garamond</option>
+              </select>
+            </div>
+            <div class="field-group full">
+              <label>Motion Behavior</label>
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary);cursor:pointer;">
+                <input type="checkbox" id="cfg-fx-scroll" checked /> Enable Scroll Choreography &amp; Viewport Reveals
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: GITHUB AUTO-UPDATE -->
+      <div class="admin-tab-pane" id="tab-github">
+        <div class="admin-section">
+          <h4>
+            <span>GitHub Repository Connection</span>
+            <span class="size-spec-pill" id="gh-status-pill">Not Connected</span>
+          </h4>
+          <p style="font-size:12.5px;color:var(--text-secondary);margin-bottom:14px;">
+            Portfolio items, stats, and contact info sync directly to <code>portfolio-data.json</code> on GitHub. Your Personal Access Token stays private in your browser only.
+          </p>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="gh-owner">GitHub Username *</label>
+              <input type="text" id="gh-owner" placeholder="raakhshakhs" />
+            </div>
+            <div class="field-group">
+              <label for="gh-repo">Repository Name *</label>
+              <input type="text" id="gh-repo" placeholder="Neha-Lakhwani-GD-Portfolio" />
+            </div>
+            <div class="field-group">
+              <label for="gh-branch">Branch</label>
+              <input type="text" id="gh-branch" placeholder="main" value="main" />
+            </div>
+            <div class="field-group">
+              <label for="gh-token">Fine-Grained Personal Access Token *</label>
+              <div style="display:flex;gap:6px;">
+                <input type="password" id="gh-token" placeholder="github_pat_..." style="flex:1;" />
+                <button type="button" class="mini-btn" id="gh-toggle-token-btn">Show</button>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;justify-content:space-between;align-items:center;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="mini-btn" id="gh-save-creds-btn">Save Credentials</button>
+              <button type="button" class="mini-btn" id="gh-test-btn">Test Connection</button>
+              <button type="button" class="mini-btn" id="gh-pull-btn">&#8595; Pull Latest from GitHub</button>
+            </div>
+            <button type="button" class="mini-btn" id="gh-download-json-btn">&#11015; Download portfolio-data.json</button>
+          </div>
+          <div class="gh-log-box" id="gh-log-box"></div>
+        </div>
+      </div>
+
+      <!-- SAVE / PUBLISH BAR -->
+      <div class="publish-box">
+        <div>
+          <strong style="font-size:15px;display:block;">Save &amp; Update Live Portfolio</strong>
+          <span style="font-size:12.5px;color:var(--text-secondary);">Save locally in browser or push <code>portfolio-data.json</code> straight to GitHub.</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn-glass btn-sm" id="save-local-btn">&#10003; Save Locally</button>
+          <button type="button" class="btn-primary btn-sm" id="gh-update-website-btn">&#128640; Update Website (GitHub)</button>
+        </div>
+      </div>
+
+      <div class="publish-ready-banner" id="publish-ready-banner">
+        <div>
+          <strong style="color:#a7f3d0;font-size:14px;display:block;" id="publish-banner-title">Portfolio Updated!</strong>
+          <span style="font-size:12.5px;color:#d1fae5;" id="publish-banner-sub">Changes saved safely.</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ROW IMAGE UPLOAD MODAL -->
+  <div class="size-prompt-backdrop" id="size-prompt-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="size-prompt-card">
+      <h4 style="font-family:var(--font-display);font-size:18px;margin-bottom:8px;" id="prompt-item-title">Upload Image for Project</h4>
+      <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+        Upload a high-resolution JPG, PNG, or WebP file. It will be auto-optimized for smooth gallery display.
+      </p>
+      <div class="size-spec-pill" id="prompt-exact-size" style="margin-bottom:16px;display:inline-flex;">
+        Recommended: 1200 &times; 900 px
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-glass btn-sm" id="cancel-size-prompt-btn">Cancel</button>
+        <button type="button" class="btn-primary btn-sm" id="proceed-file-picker-btn">&#8679; Choose Image File</button>
+      </div>
+      <input type="file" id="row-image-picker" accept="image/*" hidden />
+    </div>
   </div>
+
+  <div class="toast-msg" id="toast-msg" role="status" aria-live="polite"></div>
+
 </body>
 </html>

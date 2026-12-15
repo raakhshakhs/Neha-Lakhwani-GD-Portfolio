@@ -26,6 +26,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
       - name: Sync root portfolio-data.json if updated via Admin
         run: |
           if [ -f portfolio-data.json ]; then
