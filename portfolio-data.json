@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T06:53:39.639Z",
+  "updatedAt": "2026-12-15T06:55:28.697Z",
   "siteConfig": {
     "name": "Neha Lakhwani",
     "heroTitle": "PORTFOLIO",
@@ -126,7 +126,7 @@
       "width": 1400,
       "height": 866,
       "aspectRatio": "970 / 600",
-      "wide": false,
+      "wide": true,
       "featured": true,
       "tags": [
         "Amazon A+",
