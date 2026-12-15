@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T06:55:28.697Z",
+  "updatedAt": "2026-12-15T06:55:58.576Z",
   "siteConfig": {
     "name": "Neha Lakhwani",
     "heroTitle": "PORTFOLIO",
@@ -2826,7 +2826,7 @@
       "width": 1400,
       "height": 1400,
       "aspectRatio": "1 / 1",
-      "wide": false,
+      "wide": true,
       "featured": false,
       "tags": [
         "Jewelry",
@@ -2846,7 +2846,7 @@
       "width": 1400,
       "height": 1400,
       "aspectRatio": "1 / 1",
-      "wide": false,
+      "wide": true,
       "featured": false,
       "tags": [
         "Jewelry",
